@@ -1,3 +1,160 @@
+Now let's perform a fresh installation of medulla using good coding practices.
+
+1. First, make a fork of the original repository and include feature branches. Medulla is currently located on the branch feature/medulla.
+
+2. Now fork the original branch repository by:
+
+```bash
+git clone -b <feature-brach> -- single-branch <forked-repo-url>
+```
+
+Now cd onto the new directory that was created with the name of the repository.
+
+3. Create a new branch to work, for example:
+
+```bash
+git checkout -b feature/medulla-renzo
+```
+
+This is the place where we will do all of our changes.
+
+4. Create a initial_setup.sh file with the following:
+
+```bash
+#!/bin/bash
+
+experiment="icarus"
+
+function make_new_dev_area() {
+    # This sets up a new MRB dev area with the right qualifiers
+    # for the rest of the setup. These qualifiers refer to the
+    # larsoft tagged release specifiers.
+    mrb newDev -f -v v10_06_00_02 -q e26:prof
+    source localProducts_larsoft_v10_06_00_02_e26_prof/setup
+}
+
+function set_spine_sbnanaobj() {
+    # This sets up a development area for the sbnanaobj package
+    # and applies two cherry-picks to the package to add the
+    # necessary modifications for the SPINE reconstruction
+    # outputs.
+    cd srcs
+    mrb g sbnanaobj
+    cd sbnanaobj
+    git checkout feature/mueller_spine
+    cd ../..
+}
+
+function set_spine_sbnana() {
+    # This sets up a development area for the sbnana package.
+    cd srcs
+    mrb g sbnana
+    cd sbnana
+    git checkout feature/smithja_BNBQuality
+    cd ../..
+}
+
+function set_medulla() {
+    # This sets up the medulla package, which is a collection of tools
+    # for analyzing the SPINE reconstruction outputs.
+    git clone https://github.com/justinjmueller/medulla.git medulla
+    cd medulla
+    git checkout feature/medulla
+    mkdir build && cd build
+    cmake ..
+    make
+    cd ../../..
+}
+
+function get_bearer_token() {
+    export BEARER_TOKEN_FILE=/tmp/bt_u$(id -u)
+    htgettoken -a htvaultprod.fnal.gov -i $experiment
+}
+
+# Build the full development area!
+source /cvmfs/${experiment}.opensciencegrid.org/products/${experiment}/setup_${experiment}.sh
+make_new_dev_area
+set_spine_sbnanaobj
+set_spine_sbnana
+mrbsetenv
+mrb i -j4
+#set_medulla
+```  
+
+Now source it. You just have to do this once! It will build your project within the repository. 
+
+```bash
+source initial_setup.sh
+```
+
+5. If you need to re-logging or starting from a fresh session, a modified script is needed. For this purpose, create a setup.sh file:
+
+```bash
+#!/bin/bash
+
+experiment="icarus"
+
+function set_samweb() {
+    export SAM_EXPERIMENT=$experiment 
+    export SAM_GROUP=$experiment
+    export SAM_STATION=$experiment 
+    export SAM_WEB_HOST=sam$experiment.fnal.gov 
+    export IFDH_BASE_URI=http://sam$experiment.fnal.gov:8480/sam/$experiment/api/
+    setup sam_web_client
+}
+
+function get_bearer_token() {
+    export BEARER_TOKEN_FILE=/tmp/bt_u$(id -u)
+    htgettoken -a htvaultprod.fnal.gov -i $experiment
+}
+
+function apply_tweaks() {
+    # Fix the terminal type in screen sessions. This is important if
+    # you are using a terminal multiplexer like screen or tmux!
+    export TERM=xterm
+
+    # Enable color support for ls and grep if available
+    if command -v dircolors >/dev/null 2>&1; then
+        # Set up LS_COLORS
+        eval "$(dircolors -b)"
+        alias ls='ls --color=auto'
+        alias grep='grep --color=auto'
+        alias egrep='egrep --color=auto'
+        alias fgrep='fgrep --color=auto'
+    fi
+
+    # Optional: colorized prompt (bash only)
+    if [[ $- == *i* ]] && [[ -n "$PS1" ]]; then
+        # Set a colored prompt: user@host:cwd$
+        #PS1='\[\e[0;32m\]\u@\h\[\e[0m\]:\[\e[0;34m\]\w\[\e[0m\]\$ '
+        PS1='\[\e[0;32m\]$>\[\e[0m\] '
+    fi
+}
+
+# Setup CVMFS area
+source /cvmfs/$experiment.opensciencegrid.org/products/$experiment/setup_$experiment.sh
+
+# Source the localProducts setup script
+source localProducts_larsoft_v10_06_00_02_e26_prof/setup
+
+# Setup SAMWeb and the proxy certificate
+set_samweb
+get_bearer_token
+
+# Finish setting up the environment
+mrbsetenv
+
+# Apply tweaks to the environment
+apply_tweaks
+```
+
+Now you can just source it by:
+
+```bash
+source setup.sh
+```
+
+
 A setup script has been made available to fully install the development area of `sbnana` and `sbnanaobj` needed to run the selection component of medulla.
 
 1) First, create the `setup.sh` file:
