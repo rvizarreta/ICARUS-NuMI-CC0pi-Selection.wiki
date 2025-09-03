@@ -186,3 +186,8 @@ Now you can just source it by:
 source setup.sh
 ```
 
+That's all! Now you have your own branch ready to work with medulla. Here you can see the directory structure:
+
+<img width="278" height="224" alt="image" src="https://github.com/user-attachments/assets/eef247c1-71bc-46b5-894d-b03165f78fe0" />
+
+* 
