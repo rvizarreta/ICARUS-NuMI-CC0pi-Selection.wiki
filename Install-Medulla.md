@@ -107,7 +107,13 @@ echo "Exiting SL7 dev container and clening up tokens from /run/user area (if an
 rm -fv /run/user/$(id -u)/bt_u$(id -u)
 ```
 
-Now source it. You just have to do this once! It will build your project within the repository. 
+Now access the container by:
+
+```bash
+apptainer_sl7_icarus.sh
+```
+
+Once inside the container, you just have to source the setup file to build your project within the repository. You just have to do this once!
 
 ```bash
 source initial_setup.sh
