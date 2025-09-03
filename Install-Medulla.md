@@ -81,6 +81,32 @@ mrb i -j4
 #set_medulla
 ```  
 
+To run this you will need to be within a SL7 container, create the apptainer_sl7_icarus.sh file:
+
+```bash
+#!/bin/bash
+
+#sh /exp/$(id -ng)/data/users/vito/podman/start_SL7dev.sh
+
+[[ -d '/scratch' ]] && export APPTAINER_BINDPATH+="${APPTAINER_BINDPATH:+,}/scratch"
+
+export myPS1="[\u@\h \W]$ "
+export APPTAINERENV_PS1=$myPS1
+
+#export myPS1=${PS1:-"[\h \D{}] \W > "}
+#export APPTAINERENV_PS1="SL7> $myPS1"
+
+echo "Current working directory is: ${PWD}"
+/cvmfs/oasis.opensciencegrid.org/mis/apptainer/current/bin/apptainer exec \
+--pid --ipc \
+-B /etc/hosts,/run/user/$(id -u),/tmp,/opt,/cvmfs,/exp/,/pnfs/,/nashome \
+--home ~/:${HOME} --pwd ${PWD} \
+/cvmfs/singularity.opensciencegrid.org/fermilab/fnal-dev-sl7:latest /bin/bash --rcfile /exp/$(id -ng)/data/users/vito/podman/profile
+
+echo "Exiting SL7 dev container and clening up tokens from /run/user area (if any)"
+rm -fv /run/user/$(id -u)/bt_u$(id -u)
+```
+
 Now source it. You just have to do this once! It will build your project within the repository. 
 
 ```bash
