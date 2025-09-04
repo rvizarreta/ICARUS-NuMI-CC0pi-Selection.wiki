@@ -48,4 +48,4 @@ Let's go item by item:
 
 * **Visualization:** The figure configuration creates a stacked histogram showing the distribution of these event categories. The SpineSpectra1D artist type generates a publication-quality plot with component numbers and percentages displayed.
 
-![image](https://github.com/user-attachments/assets/d5f926be-40e3-4670-8513-e7c38030a8cd)
+<img width="637" height="475" alt="image" src="https://github.com/user-attachments/assets/fb19f741-9751-40ef-b955-8d638843bee9" />
