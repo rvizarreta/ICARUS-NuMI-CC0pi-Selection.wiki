@@ -180,6 +180,14 @@ mrbsetenv
 apply_tweaks
 ```
 
+
+
+
+
+
+
+# Building workspace
+
 Now you can just source it by:
 
 ```bash
@@ -190,4 +198,9 @@ That's all! Now you have your own branch ready to work with medulla. Here you ca
 
 <img width="278" height="224" alt="image" src="https://github.com/user-attachments/assets/eef247c1-71bc-46b5-894d-b03165f78fe0" />
 
-* 
+Let's take a look with more detail:
+
+* ```build/selection/main```: This is the main reference file, don't make any changes inside /build.
+* ```selection/toml```: Configuration files. This is where your logic is written.
+* ```selection/include```: Source files needed for analysis.
+* ```selection/src```: C files that you might need to modify as well.
