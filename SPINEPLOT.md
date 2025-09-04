@@ -35,3 +35,13 @@ type = 'SpineSpectra1D'
 variable = 'true_category'
 draw_kwargs = {'show_component_number' = true, 'show_component_percentage' = true, 'invert_stack_order' = false}
 ```
+
+Let's go item by item:
+
+* **File Includes:** The ```[[this_includes]]``` sections work like importing libraries in code - they pull in common configurations for variables and plotting styles, promoting reusability across different analyses.
+- ```/configuration/common/styles.toml```: Style your figure. If it's the first time using this, you will need to change the ```style_sheet``` path to refer to the ```styles/muon2024.mplstyle``` (or any newer style.)
+- ```/configuration/common/variables.toml```: Here you set different styles you can set for your plots.
+
+* **Samples Configuration:** The ```[[samples.mc]]``` section defines your Monte Carlo dataset. The "nominal" key suggests this is your baseline simulation (as opposed to systematic variations), with exposure measured in "pot" (protons-on-target - the standard beam intensity measure in accelerator neutrino experiments). The ```trees = ['selected']``` indicates you're working with pre-filtered event data.
+
+* **Analysis Setup:** This is where the physics classification happens. The ```category_branch = 'true_category'``` tells the system to use Monte Carlo truth information for event classification. The seven categories represent different neutrino interaction types.
