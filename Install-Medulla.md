@@ -1,6 +1,6 @@
 ## Forking the Repository
 
-Now let's perform a fresh installation of medulla using good coding practices.
+Let's perform a fresh installation of medulla using good coding practices.
 
 1. First, make a fork of the original repository and include feature branches. Medulla is currently located on the branch feature/medulla.
 
@@ -211,3 +211,16 @@ Let's take a look with more detail:
 * ```selection/src```: C files that you might need to modify as well.
 
 ## Run Analysis
+Go to the ```toml``` file that you setup for your analysis on ```selection/toml```. You can run the selection by:
+
+```bash
+./../../build/selection/main charged_pion.toml
+```
+
+This ```toml``` file is set to save the data on the ```/exp/icarus/data/users/rvizarr/medulla/``` directory.
+
+You can save the file locally by doing:
+
+```bash
+scp rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/charged_pion.root "/Users/rvizarreta/Library/CloudStorage/GoogleDrive-rvizarreta14@gmail.com/My Drive/🏛 PhD Repository/🚀 Research/🤖 Experiments&Projects/ICARUS/ICARUS_CC0pi_Selection/data"
+```
