@@ -47,3 +47,5 @@ Let's go item by item:
 * **Analysis Setup:** This is where the physics classification happens. The ```category_branch = 'true_category'``` tells the system to use Monte Carlo truth information for event classification. The seven categories represent different neutrino interaction types.  $${\color{red}Note:\ The\ categories\ are\ defined\ on\ the\ .toml\ file\ for\ your\ analysis\ that\ you\ first\ generated}$$.   
 
 * **Visualization:** The figure configuration creates a stacked histogram showing the distribution of these event categories. The SpineSpectra1D artist type generates a publication-quality plot with component numbers and percentages displayed.
+
+![image](https://github.com/user-attachments/assets/d5f926be-40e3-4670-8513-e7c38030a8cd)
