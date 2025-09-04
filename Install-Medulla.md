@@ -123,7 +123,7 @@ Once inside the container, you just have to source the setup file to build your 
 source initial_setup.sh
 ```
 
-### Source Environment again (if needed)
+### Re-Source Environment
 
 5. If you need to re-logging or starting from a fresh session, a modified script is needed. For this purpose, create a setup.sh file:
 
