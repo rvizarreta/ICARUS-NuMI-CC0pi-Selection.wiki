@@ -1,3 +1,5 @@
+## Forking the Repository
+
 Now let's perform a fresh installation of medulla using good coding practices.
 
 1. First, make a fork of the original repository and include feature branches. Medulla is currently located on the branch feature/medulla.
@@ -17,6 +19,8 @@ git checkout -b feature/medulla-renzo
 ```
 
 This is the place where we will do all of our changes.
+
+## Set Up Work Environment and Build Area
 
 4. Create a initial_setup.sh file with the following:
 
@@ -119,6 +123,8 @@ Once inside the container, you just have to source the setup file to build your 
 source initial_setup.sh
 ```
 
+### Source Environment again (if needed)
+
 5. If you need to re-logging or starting from a fresh session, a modified script is needed. For this purpose, create a setup.sh file:
 
 ```bash
@@ -183,18 +189,17 @@ apply_tweaks
 
 
 
-
-
-
-# Building workspace
-
 Now you can just source it by:
 
 ```bash
 source setup.sh
 ```
 
-That's all! Now you have your own branch ready to work with medulla. Here you can see the directory structure:
+That's all! Now you have your own branch ready to work with medulla. 
+
+## Directory Structure
+
+Here you can see the directory structure:
 
 <img width="278" height="224" alt="image" src="https://github.com/user-attachments/assets/eef247c1-71bc-46b5-894d-b03165f78fe0" />
 
@@ -204,3 +209,5 @@ Let's take a look with more detail:
 * ```selection/toml```: Configuration files. This is where your logic is written.
 * ```selection/include```: Source files needed for analysis.
 * ```selection/src```: C files that you might need to modify as well.
+
+## Run Analysis
