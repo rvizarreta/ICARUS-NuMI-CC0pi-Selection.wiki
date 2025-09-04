@@ -20,7 +20,7 @@ git checkout -b feature/medulla-renzo
 
 This is the place where we will do all of our changes.
 
-## Set Up Work Environment and Build Area
+## Set Up and Build Area
 
 4. Create a initial_setup.sh file with the following:
 
