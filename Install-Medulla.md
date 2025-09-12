@@ -197,7 +197,7 @@ source setup.sh
 
 That's all! Now you have your own branch ready to work with medulla. 
 
-## How to Recompile?
+### How to Recompile?
 
 In case you make a change on the header files, you just need to issue the `make` command on the `/build` directory.
 
