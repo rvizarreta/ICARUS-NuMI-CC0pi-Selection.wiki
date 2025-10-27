@@ -214,18 +214,3 @@ Let's take a look with more detail:
 * ```selection/toml```: Configuration files. This is where your logic is written.
 * ```selection/include```: Source files needed for analysis.
 * ```selection/src```: C files that you might need to modify as well.
-
-## Run Analysis
-Go to the ```toml``` file that you setup for your analysis on ```selection/toml```. You can run the selection by:
-
-```bash
-./../../build/selection/main charged_pion.toml
-```
-
-This ```toml``` file is set to save the data on the ```/exp/icarus/data/users/rvizarr/medulla/``` directory.
-
-You can save the file locally by doing:
-
-```bash
-scp rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/charged_pion.root "/Users/rvizarreta/Library/CloudStorage/GoogleDrive-rvizarreta14@gmail.com/My Drive/🏛 PhD Repository/🚀 Research/🤖 Experiments&Projects/ICARUS/ICARUS_CC0pi_Selection/data"
-```
