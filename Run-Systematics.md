@@ -13,3 +13,25 @@ You can save the file locally by doing:
 ```bash
 scp rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/icarus_numi_numu_mc_onbeam_offbeam_syst_gundam.root "/Users/rvizarreta/Library/CloudStorage/GoogleDrive-rvizarreta14@gmail.com/My Drive/🏛 PhD Repository/🚀 Research/🤖 Experiments&Projects/ICARUS/ICARUS_CC0pi_Selection/data"
 ```
+
+This will add the interaction + detector systematics trees to the full sample (not onbeam data.) 
+
+Now, to include the flux systematics you need to do an extra step. Locally, you need to create the python file specified here: https://github.com/DeepLearnPhysics/spine_workshop_2025/blob/main/analysis/Nue_analysis/add_numi_flux_sys.py
+
+Making also the following changes:
+```bash
+change the file name
+file_name = '/Users/danielcarber/Documents/ICARUS/icarus_numi_nue_mc_onbeam_offbeam_syst.root'
+
+Then you will need the flux file and point to where its at
+file_flux = uproot.open('/Users/danielcarber/Documents/ICARUS/2025-04-08_out_450.37_7991.98_79512.66.root')
+
+The flux file can be found here on the gpvms
+/pnfs/icarus/persistent/users/faabdalr/2025-04-08_out_450.37_7991.98_79512.66.root
+```
+
+Then just run the python script, you will probably need to install some dependencies first as we are doing it locally.
+
+That's all! Now you should be able to see a new tree with the flux tree included.
+
+<img width="916" height="674" alt="image" src="https://github.com/user-attachments/assets/dc32a866-72f6-460a-8624-f44611e7094f" />
