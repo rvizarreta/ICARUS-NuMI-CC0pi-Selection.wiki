@@ -1,4 +1,48 @@
-## Instructions below are deprecated. Please refer to this link for new instructions: https://github.com/justinjmueller/medulla/blob/develop/tutorial/tutorial.md
+Instructions below are deprecated. Please refer to this link for new instructions: https://github.com/justinjmueller/medulla/blob/develop/tutorial/tutorial.md
+
+## Summary of new instructions
+
+1. Start from a fresh tmux session:
+
+```bash
+tmux new -s mysession
+```
+2. Enter jobsub SL7 container:
+
+```bash
+sh /exp/$(id -ng)/data/users/vito/podman/start_SL7dev_jsl.sh
+```
+
+3. Setup environment:
+
+```bash
+# Set up the SBN software environment:
+source /cvmfs/icarus.opensciencegrid.org/products/icarus/setup_icarus.sh
+
+# Set up the required dependencies:
+setup sbnana v10_01_02_01 -q e26:prof
+setup cmake v3_27_4
+```
+
+4. In case you need to rebuild medulla, enter the /build directory and do `make -j4`.
+
+5. You can run your selection by:
+
+```bash
+./../../build/selection/medulla 1muNp0pi_Nge1_uncontained.toml
+```
+
+6. You can also create a batch project by:
+
+```bash
+python3 ../../batch/medulla.py -t /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/selection/toml/1muNp0pi_Nge1_uncontained.toml -p /pnfs/icarus/scratch/users/rvizarr -b 1 --create-project
+```
+
+7. Then you can run a test job by:
+
+```bash
+python3 ../../batch/medulla.py -p /pnfs/icarus/scratch/users/rvizarr -e icarus --test-job
+```
 
 ## Forking the Repository
 
