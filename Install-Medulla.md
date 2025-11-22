@@ -1,3 +1,5 @@
+## Instructions below are deprecated. Please refer to this link for new instructions: https://github.com/justinjmueller/medulla/blob/develop/tutorial/tutorial.md
+
 ## Forking the Repository
 
 Let's perform a fresh installation of medulla using good coding practices.
