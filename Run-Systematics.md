@@ -32,6 +32,12 @@ The flux file can be found here on the gpvms
 
 Then just run the python script, you will probably need to install some dependencies first as we are doing it locally.
 
+```bash
+source myenv/bin/activate
+source /opt/homebrew/bin/thisroot.sh
+python add_numi_flux_sys.py
+```
+
 That's all! Now you should be able to see a new tree with the flux tree included.
 
 <img width="916" height="674" alt="image" src="https://github.com/user-attachments/assets/dc32a866-72f6-460a-8624-f44611e7094f" />
