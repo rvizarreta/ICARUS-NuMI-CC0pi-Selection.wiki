@@ -10,6 +10,7 @@ tmux new -s mysession
 2. Enter jobsub SL7 container:
 
 ```bash
+cd /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection
 sh /exp/$(id -ng)/data/users/vito/podman/start_SL7dev_jsl.sh
 ```
 
