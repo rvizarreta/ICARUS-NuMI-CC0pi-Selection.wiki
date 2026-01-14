@@ -41,3 +41,18 @@ python add_numi_flux_sys.py
 That's all! Now you should be able to see a new tree with the flux tree included.
 
 <img width="916" height="674" alt="image" src="https://github.com/user-attachments/assets/dc32a866-72f6-460a-8624-f44611e7094f" />
+
+### Prepare systematics file to GUNDAM
+
+GUNDAM requires a special format that will make us do the following changes to our systematics output file:
+- Convert the systematics weights to TGraphs.
+- Merge the systematics to the main tree.
+- Convert flag branches to integers.
+
+To do this, just run the following toml:
+
+```bash
+./../../build/systematics/to_gundam NuMI_numu_gundam.toml /exp/icarus/data/users/rvizarr/medulla/icarus_numi_numu_mc_onbeam_offbeam_syst.root
+```
+
+
