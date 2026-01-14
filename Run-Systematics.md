@@ -57,5 +57,6 @@ Finally, rebuild and then run the to_gundam step by:
 ```bash
 ./../../build/systematics/to_gundam NuMI_numu_gundam.toml /exp/icarus/data/users/rvizarr/medulla/icarus_numi_numu_mc_onbeam_offbeam_syst.root
 ```
+This will create the file /exp/icarus/data/users/rvizarr/medulla/icarus_numi_numu_mc_onbeam_offbeam_syst_gundam.root
 
 
