@@ -49,7 +49,7 @@ GUNDAM requires a special format that will make us do the following changes to o
 - Merge the systematics to the main tree.
 - Convert flag branches to integers.
  
-To do this, first create the following file in `systematics/src` and name it `to_gundam.cc`. You can see the file on the repository.
+To do this, first create a file in `systematics/src` and name it `to_gundam.cc`. You can see the file on the repository.
 Then, go to `systematics/toml` and create `NuMI_numu_gundam.toml` configuration file, you can also see this file on the repo.
 
 Finally, rebuild and then run the to_gundam step by:
