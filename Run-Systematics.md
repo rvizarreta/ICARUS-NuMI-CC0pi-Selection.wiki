@@ -48,8 +48,11 @@ GUNDAM requires a special format that will make us do the following changes to o
 - Convert the systematics weights to TGraphs.
 - Merge the systematics to the main tree.
 - Convert flag branches to integers.
+ 
+To do this, first create the following file in `systematics/src` and name it `to_gundam.cc`. You can see the file on the repository.
+Then, go to `systematics/toml` and create `NuMI_numu_gundam.toml` configuration file, you can also see this file on the repo.
 
-To do this, just run the following toml:
+Finally, rebuild and then run the to_gundam step by:
 
 ```bash
 ./../../build/systematics/to_gundam NuMI_numu_gundam.toml /exp/icarus/data/users/rvizarr/medulla/icarus_numi_numu_mc_onbeam_offbeam_syst.root
