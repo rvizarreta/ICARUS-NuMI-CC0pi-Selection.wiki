@@ -37,6 +37,7 @@ source myenv/bin/activate
 source /opt/homebrew/bin/thisroot.sh
 python add_numi_flux_sys_selected.py
 python add_numi_flux_sys_sideband.py
+python add_numi_flux_sys_signal.py
 ```
 
 That's all! Now you should be able to see a new tree with the flux tree included.
