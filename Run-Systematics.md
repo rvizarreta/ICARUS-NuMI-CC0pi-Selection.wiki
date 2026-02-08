@@ -44,6 +44,12 @@ That's all! Now you should be able to see a new tree with the flux tree included
 
 <img width="916" height="674" alt="image" src="https://github.com/user-attachments/assets/dc32a866-72f6-460a-8624-f44611e7094f" />
 
+Now we need to send this .root file back to the GPVM.
+
+```bash
+scp "/Users/rvizarreta/Library/CloudStorage/GoogleDrive-rvizarreta14@gmail.com/My Drive/🏛 PhD Repository/🚀 Research/🤖 Experiments&Projects/ICARUS/ICARUS_CC0pi_Selection/data/icarus_numi_numu_mc_onbeam_offbeam_syst.root" rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/
+```
+
 ### Prepare systematics file to GUNDAM
 
 GUNDAM requires a special format that will make us do the following changes to our systematics output file:
