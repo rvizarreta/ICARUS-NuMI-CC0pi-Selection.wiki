@@ -1,58 +1,72 @@
-<head></head><h1 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">NuMI Nue Detector Systematics: CAF Merging &amp; Flattening Pipeline</h1><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Prerequisites</h2><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">source /cvmfs/icarus.opensciencegrid.org/products/icarus/setup_icarus.sh
+# CAF Merging & Flattening Pipeline
+
+## Setup (run once per session)
+
+```bash
+sh /exp/$(id -ng)/data/users/vito/podman/start_SL7dev_jsl.sh
+source /cvmfs/icarus.opensciencegrid.org/products/icarus/setup_icarus.sh
 setup sbnana v10_01_02_01 -q e26:prof
-</code></pre><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">One-time Setup: Build<span class="Apple-converted-space"> </span><code>merge_sources_simulation</code></h2><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">cd /exp/icarus/app/users/rvizarr/cafMerger/
-git clone https://github.com/justinjmueller/sbn_ml_cafmaker.git
-cd sbn_ml_cafmaker
-git checkout copilot/add-missing-fields-to-struct
-mkdir build &amp;&amp; cd build
-cmake .. -DHDF5_INSTALL=/exp/icarus/app/users/dcarber/medulla_grid/medulla_maker/hdf5_install
-make -j4
-</code></pre><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">The executable will be at:</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code>/exp/icarus/app/users/rvizarr/cafMerger/sbn_ml_cafmaker/build/merge_sources_simulation
-</code></pre><blockquote style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p>ℹ️ The C++ standard warnings during compilation are harmless.</p></blockquote><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Step 1: Generate the larcv file list</h2><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">ls /pnfs/icarus/scratch/users/dcarber/spine/NuMI_Nue_det_sys/{dial}/*.h5 | \
+setup cmake v3_27_4
+```
+
+## Per-dial commands
+
+Replace `{dial}` with one of: `CV_sample`, `Cathode_Bend`, `GainHigh`, `GainLow`, `High_Coh`, `High_Int`, `High_Lifetime`, `Low_Coh`, `Low_Int`, `Low_Lifetime`, `Null_Sample`, `RecombModel_sample`, `Scint_var`, `Wire_Gap`
+
+### 1. Generate larcv file list
+```bash
+ls /pnfs/icarus/scratch/users/dcarber/spine/NuMI_Nue_det_sys/{dial}/*.h5 | \
 awk -F'/' '{print $NF}' | \
-sed 's/_spine_icarus.*\.h5$/.root/' &gt; \
+sed 's/_spine_icarus.*\.h5$/.root/' > \
 /exp/icarus/app/users/rvizarr/cafMerger/{dial}/larcv_file_list.txt
-</code></pre><blockquote style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p>⚠️ Verify the HDF5 suffix matches your actual files before running:</p><pre><code class="language-bash">ls /pnfs/icarus/scratch/users/dcarber/spine/NuMI_Nue_det_sys/{dial}/ | head -3
-</code></pre></blockquote><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Step 2: Generate the matched list</h2><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">/exp/icarus/app/users/rvizarr/cafMerger/make_input_list_fast_parallel.sh \
+```
+
+### 2. Generate matched list
+```bash
+/exp/icarus/app/users/rvizarr/cafMerger/make_input_list_fast_parallel.sh \
     /exp/icarus/app/users/rvizarr/cafMerger/{dial}/larcv_file_list.txt \
     /exp/icarus/app/users/rvizarr/cafMerger/{dial}/matched_list.txt
-</code></pre><blockquote style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p>⚠️ The HDF5 suffix is hardcoded in<span class="Apple-converted-space"> </span><code>make_input_list_fast_parallel.sh</code>. Check it matches:</p><pre><code class="language-bash">grep "spine_icarus" /exp/icarus/app/users/rvizarr/cafMerger/make_input_list_fast_parallel.sh
-</code></pre><p>Current value:<span class="Apple-converted-space"> </span><code>_spine_icarus_full_chain_co_260212.h5</code></p></blockquote><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Step 3: Check dCache staging</h2><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Files on<span class="Apple-converted-space"> </span><code>/pnfs/scratch</code><span class="Apple-converted-space"> </span>older than 30 days are moved to tape and must be staged back to disk first. Check staging status:</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">while IFS='|' read -r hdf5 caf larcv; do
-    cat /pnfs/icarus/scratch/users/dcarber/spine/NuMI_Nue_det_sys/{dial}/${hdf5} &gt; /dev/null 2&gt;&amp;1 \
-        &amp;&amp; echo "OK: ${hdf5}" \
-        || echo "TAPE: ${hdf5}"
-done &lt; /exp/icarus/app/users/rvizarr/cafMerger/{dial}/matched_list.txt \
+```
+
+### 3. Check dCache staging
+```bash
+while IFS='|' read -r hdf5 caf larcv; do
+    cat /pnfs/icarus/scratch/users/dcarber/spine/NuMI_Nue_det_sys/{dial}/${hdf5} > /dev/null 2>&1 \
+        && echo "OK: ${hdf5}" || echo "TAPE: ${hdf5}"
+done < /exp/icarus/app/users/rvizarr/cafMerger/{dial}/matched_list.txt \
     | tee /exp/icarus/app/users/rvizarr/cafMerger/{dial}/staging_status.txt
 
 grep "^OK" /exp/icarus/app/users/rvizarr/cafMerger/{dial}/staging_status.txt | wc -l
 grep "^TAPE" /exp/icarus/app/users/rvizarr/cafMerger/{dial}/staging_status.txt | wc -l
-</code></pre><blockquote style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p>⚠️<span class="Apple-converted-space"> </span><strong>TODO</strong>: Add staging command here once confirmed with dcarber.</p></blockquote><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Step 4: Run the merge</h2><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">/exp/icarus/app/users/rvizarr/cafMerger/run_merge_mc_fast.sh \
-    /exp/icarus/app/users/rvizarr/cafMerger/{dial}/matched_list.txt \
+```
+
+> ⚠️ TODO: add staging command once confirmed with dcarber. For now, only run the merge on staged files (step 3b).
+
+### 3b. Extract staged files only
+```bash
+grep "^OK" /exp/icarus/app/users/rvizarr/cafMerger/{dial}/staging_status.txt | \
+awk '{print $2}' | \
+while read hdf5; do
+    grep "^${hdf5}" /exp/icarus/app/users/rvizarr/cafMerger/{dial}/matched_list.txt
+done > /exp/icarus/app/users/rvizarr/cafMerger/{dial}/matched_list_staged.txt
+```
+
+### 4. Run merge
+```bash
+/exp/icarus/app/users/rvizarr/cafMerger/run_merge_mc_fast.sh \
+    /exp/icarus/app/users/rvizarr/cafMerger/{dial}/matched_list_staged.txt \
     /pnfs/icarus/scratch/users/dcarber/spine/NuMI_Nue_det_sys/{dial}/ \
     /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/{dial}/mergedFiles
-</code></pre><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">GENIE dictionary warnings are harmless and can be ignored. Verify output:</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">ls /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/{dial}/mergedFiles/ | wc -l
-</code></pre><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Step 5: Flatten the merged CAFs</h2><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Generate the file list:</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">ls /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/{dial}/mergedFiles/*_caf.root | \
-awk '{print $NF}' &gt; \
+```
+
+### 5. Flatten
+```bash
+ls /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/{dial}/mergedFiles/*_caf.root | \
+awk '{print $NF}' > \
 /exp/icarus/app/users/rvizarr/cafFlatter/NuMI_Nue_det_sys/{dial}/file_list_merged_cafs_paths.txt
-</code></pre><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Run the flatten script from the persistent output directory:</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">cd /pnfs/icarus/persistent/users/rvizarr/NuMI_Nue_det_sys/{dial}
+
+cd /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/{dial}
 
 /pnfs/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_2/run_flatten_cafs_fast.sh \
     /exp/icarus/app/users/rvizarr/cafFlatter/NuMI_Nue_det_sys/{dial}/file_list_merged_cafs_paths.txt
-</code></pre><blockquote style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p>⚠️ The flatten script strips the last 9 characters (<code>_caf.root</code>) and replaces them with<span class="Apple-converted-space"> </span><code>.flat.root</code>. Output files are written to the<span class="Apple-converted-space"> </span><strong>current working directory</strong>, so always<span class="Apple-converted-space"> </span><code>cd</code><span class="Apple-converted-space"> </span>to the correct persistent output directory first.</p></blockquote><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Dial Variations</h2>
-Dial | Status
--- | --
-CV_sample | In progress
-Cathode_Bend | Pending
-GainHigh | Pending
-GainLow | Pending
-High_Coh | Pending
-High_Int | Pending
-High_Lifetime | Pending
-Low_Coh | Pending
-Low_Int | Pending
-Low_Lifetime | Pending
-Null_Sample | Pending
-RecombModel_sample | Pending
-Scint_var | Pending
-Wire_Gap | Pending
-
+```
