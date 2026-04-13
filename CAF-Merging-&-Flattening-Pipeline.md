@@ -50,15 +50,15 @@ Dial | S3DF path | Status
 -- | -- | --
 CV_sample | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/CV_sample/jobs/20260307_005130_spine_icarus_full_chain_co_260212/output/ | In progress
 Cathode_Bend | TBD | Pending
-GainHigh | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/GainHigh/jobs/20260307_155050_spine_icarus_full_chain_co_260212/output | Pending
-GainLow | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/GainLow/jobs/20260307_194122_spine_icarus_full_chain_co_260212/output | Pending
-High_Coh | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/High_Coh/jobs/20260307_154855_spine_icarus_full_chain_co_260212/output | Pending
+GainHigh | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/GainHigh/jobs/20260307_155050_spine_icarus_full_chain_co_260212/output/ | Pending
+GainLow | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/GainLow/jobs/20260307_194122_spine_icarus_full_chain_co_260212/output/ | Pending
+High_Coh | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/High_Coh/jobs/20260307_154855_spine_icarus_full_chain_co_260212/output/ | Pending
 High_Int | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/High_Int/jobs/20260307_082749_spine_icarus_full_chain_co_260212/output/ | Pending
-High_Lifetime | TBD | Pending
-Low_Coh | TBD | Pending
-Low_Int | TBD | Pending
-Low_Lifetime | TBD | Pending
-Null_Sample | TBD | Pending
+High_Lifetime | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/High_Lifetime/jobs/20260307_194149_spine_icarus_full_chain_co_260212/output/ | Pending
+Low_Coh | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Low_Coh/jobs/20260307_154908_spine_icarus_full_chain_co_260212/output/ | Pending
+Low_Int | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Low_Int/jobs/20260307_082759_spine_icarus_full_chain_co_260212/output/ | Pending
+Low_Lifetime | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Low_Lifetime/jobs/20260307_194206_spine_icarus_full_chain_co_260212/output | Pending
+Null_Sample | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Null_sample/jobs/20260307_235715_spine_icarus_full_chain_co_260212/output | Pending
 RecombModel_sample | TBD | Pending
 Scint_var | TBD | Pending
 Wire_Gap | TBD | Pending
