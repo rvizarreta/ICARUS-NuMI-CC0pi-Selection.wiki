@@ -59,7 +59,7 @@ Low_Coh | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Low_Coh/jobs/20260307_1549
 Low_Int | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Low_Int/jobs/20260307_082759_spine_icarus_full_chain_co_260212/output/ | Pending
 Low_Lifetime | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Low_Lifetime/jobs/20260307_194206_spine_icarus_full_chain_co_260212/output | Pending
 Null_Sample | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Null_sample/jobs/20260307_235715_spine_icarus_full_chain_co_260212/output | Pending
-RecombModel_sample | TBD | Pending
+RecombModel_sample | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/RecombModel_sample/jobs/20260307_235731_spine_icarus_full_chain_co_260212/output | Pending
 Scint_var | TBD | Pending
-Wire_Gap | TBD | Pending
+Wire_Gap | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/WireGap/jobs/20260307_005248_spine_icarus_full_chain_co_260212/output | Pending
 
