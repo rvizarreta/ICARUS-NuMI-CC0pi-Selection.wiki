@@ -50,9 +50,9 @@ Dial | S3DF path | Status
 -- | -- | --
 CV_sample | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/CV_sample/jobs/20260307_005130_spine_icarus_full_chain_co_260212/output/ | In progress
 Cathode_Bend | TBD | Pending
-GainHigh | TBD | Pending
-GainLow | TBD | Pending
-High_Coh | TBD | Pending
+GainHigh | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/GainHigh/jobs/20260307_155050_spine_icarus_full_chain_co_260212/output | Pending
+GainLow | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/GainLow/jobs/20260307_194122_spine_icarus_full_chain_co_260212/output | Pending
+High_Coh | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/High_Coh/jobs/20260307_154855_spine_icarus_full_chain_co_260212/output | Pending
 High_Int | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/High_Int/jobs/20260307_082749_spine_icarus_full_chain_co_260212/output/ | Pending
 High_Lifetime | TBD | Pending
 Low_Coh | TBD | Pending
