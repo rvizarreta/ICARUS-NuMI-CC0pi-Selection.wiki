@@ -3,6 +3,15 @@
 ```bash
 sh /exp/$(id -ng)/data/users/vito/podman/start_SL7dev_jsl.sh
 source /cvmfs/icarus.opensciencegrid.org/products/icarus/setup_icarus.sh
+
+exp=sbn
+export SAM_EXPERIMENT=$exp
+export SAM_GROUP=$exp
+export SAM_STATION=$exp
+export SAM_WEB_HOST=sam$exp.fnal.gov
+export IFDH_BASE_URI=http://sam/$exp.fnal.gov:8480/sam/$exp/api/
+setup sam_web_client
+
 setup sbnana v10_01_02_01 -q e26:prof
 setup cmake v3_27_4
 ```
