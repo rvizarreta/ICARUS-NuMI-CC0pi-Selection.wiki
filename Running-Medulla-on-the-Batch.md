@@ -96,6 +96,10 @@ ls /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/ | wc 
 
 You can see the status of your running jobs in: https://fifemon.fnal.gov/monitor/d/000000187/experiment-batch-details-by-user?from=now-30m&to=now&var-experiment=icarus&var-pool=dune-global&var-pool=fifebatch&orgId=1&var-user=rvizarr
 
+Also, see the status in batch:
+```bash
+jobsub_q -G icarus --user rvizarr
+```
 ---
 
 ## Troubleshooting
