@@ -61,11 +61,7 @@ sed 's/_spine_icarus.*\.h5$/.root/' > \
 
 ### 3. Run merge
 
-Must be run from dcarber's sbn_ml_cafmaker directory:
-
 ```bash
-cd /exp/icarus/app/users/dcarber/medulla_grid/medulla_maker/sbn_ml_cafmaker/
-
 /exp/icarus/app/users/rvizarr/cafMerger/run_merge_mc_fast.sh \
     /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list.txt \
     /pnfs/icarus/scratch/users/rvizarr/spine/NuMI_Nue_det_sys/$DIAL/ \
