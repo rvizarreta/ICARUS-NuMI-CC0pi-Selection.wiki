@@ -1,5 +1,3 @@
-# Running medulla in Batch Mode (ICARUS)
-
 ## Prerequisites
 
 Be on an ICARUS GPVM (e.g., `icarusgpvm04`), then:
@@ -91,10 +89,9 @@ Re-running this is safe — it checks `project.db` and skips already completed j
 ## Monitoring
 
 ```bash
-jobsub_q -G icarus -g
-ls /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/ | wc -l
+ls /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/ | wc -l # Number of output files
 ```
-
+You can see the status of your running jobs in: https://fifemon.fnal.gov/monitor/d/000000187/experiment-batch-details-by-user?from=now-30m&to=now&var-experiment=icarus&var-pool=dune-global&var-pool=fifebatch&orgId=1&var-user=rvizarr
 ---
 
 ## Troubleshooting
