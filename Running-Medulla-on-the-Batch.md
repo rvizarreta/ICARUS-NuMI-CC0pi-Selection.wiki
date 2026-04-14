@@ -1,32 +1,121 @@
-<head></head><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Prerequisites</h2><ul style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li>Be on an ICARUS GPVM (e.g.,<span class="Apple-converted-space"> </span><code>icarusgpvm04</code>)</li><li>Have your selection TOML ready</li><li>Activate your Python environment:<pre><code class="language-bash">
+# Running medulla in Batch Mode (ICARUS)
+
+## Prerequisites
+
+Be on an ICARUS GPVM (e.g., `icarusgpvm04`), then:
+
+```bash
 cd /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection
 source ~/medulla_env/bin/activate
-</code></pre></li><li>Get a valid XRootD token:<pre><code class="language-bash">htgettoken -a htvaultprod.fnal.gov --vaulttokenttl=1d --vaulttokenminttl=12h -i icarus
-</code></pre></li></ul><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Important Notes Before You Start</h2><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><strong>Run all<span class="Apple-converted-space"> </span><code>medulla.py</code><span class="Apple-converted-space"> </span>commands from a directory that does NOT contain a<span class="Apple-converted-space"> </span><code>toml/</code><span class="Apple-converted-space"> </span>subdirectory.</strong><span class="Apple-converted-space"> </span>If you run from inside<span class="Apple-converted-space"> </span><code>toml/</code>, Python will import it as a package and break the<span class="Apple-converted-space"> </span><code>toml.load()</code><span class="Apple-converted-space"> </span>call. Use absolute paths for everything.</p><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><strong>Your TOML<span class="Apple-converted-space"> </span><code>output</code><span class="Apple-converted-space"> </span>field must be set to<span class="Apple-converted-space"> </span><code>"output"</code></strong><span class="Apple-converted-space"> </span>(just the filename, no path). The batch script handles copying and renaming the output files automatically.</p><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><strong>Your custom cuts must be pushed to GitHub.</strong><span class="Apple-converted-space"> </span>The worker nodes clone your repo from GitHub — they have no access to<span class="Apple-converted-space"> </span><code>/exp/icarus/...</code>.</p><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Steps</h2><h3 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">1. Create the project</h3><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.py -t /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/selection/toml/1muNp0pi_Nge1_uncontained.toml -p /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project -b 500 --create-project
-</code></pre><ul style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li><code>-t</code><span class="Apple-converted-space"> </span>: absolute path to your TOML config</li><li><code>-p</code><span class="Apple-converted-space"> </span>: project directory on<span class="Apple-converted-space"> </span><code>/pnfs/icarus/scratch/</code><span class="Apple-converted-space"> </span>(will be created)</li><li><code>-b 500</code><span class="Apple-converted-space"> </span>: 500 input file per job (safest for large files)</li></ul><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h3 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">2. Run a test job</h3><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.py -p /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project -e icarus --test-job
-</code></pre><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Confirm with<span class="Apple-converted-space"> </span><code>y</code><span class="Apple-converted-space"> </span>when prompted. Monitor with:</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">jobsub_q -G icarus --jobid &lt;JOBID&gt;
-</code></pre><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h3 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">3. Verify the test output</h3><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">ls -lh /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/
-</code></pre><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Open the output ROOT file and check for the<span class="Apple-converted-space"> </span><code>events/</code><span class="Apple-converted-space"> </span>directory and TTrees with entries:</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">root -l /pnfs/icarus/scratch/users/rvizarr/YOUR_PROJECT_NAME/output/output_jobid0000.root
-</code></pre><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Inside ROOT:</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code>events-&gt;cd("nominal")
-gDirectory-&gt;ls()
-selected-&gt;GetEntries()
-</code></pre><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h3 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">4. Launch all jobs</h3><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">If the test looks good:</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.py -p /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project -e icarus --launch-jobs
-</code></pre><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Or in chunks to avoid overloading the grid:</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">  --launch-jobs 1000
-</code></pre><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Re-running<span class="Apple-converted-space"> </span><code>--launch-jobs</code><span class="Apple-converted-space"> </span>is safe — it skips already completed jobs automatically.</p><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Monitoring</h2><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">jobsub_q -G icarus -g
-</code></pre><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">ls /pnfs/icarus/scratch/users/rvizarr/YOUR_PROJECT_NAME/output/ | wc -l
-</code></pre><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Troubleshooting</h2>
-Symptom | Likely cause | Fix
--- | -- | --
-module 'toml' has no attribute 'load' | Running from inside toml/ directory | cd ~ and use absolute paths
-FileExistsError: project.db already exists | Project already created | rm -rf <project_dir> and recreate
-Output ROOT file empty (variations, detsys_results dirs only) | medulla crashed on worker node | Fetch logs: jobsub_fetchlog -G icarus --jobid <JOBID>
-Function true_no_neutral_pions is not registered | Worker cloned wrong medulla branch | Fix submit.sh to clone your fork and branch
-fatal: not a git repository | git checkout ran from wrong directory | In submit.sh, cd into the repo root before git checkout, then cd medulla
-0 jobs found after --create-project | TOML failed to parse (likely toml/directory shadowing) | Delete project, fix environment, recreate
+htgettoken -a htvaultprod.fnal.gov --vaulttokenttl=1d --vaulttokenminttl=12h -i icarus
+```
 
-<hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">submit.sh Git Clone Block (correct version)</h2><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">git clone https://github.com/rvizarreta/ICARUS-NuMI-CC0pi-Selection.git
+---
+
+## Important notes
+
+- Run all `medulla.py` commands from `/exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection` or `~`. Never from inside the `toml/` subdirectory — Python will import it as a package and break `toml.load()`.
+- Use absolute paths for the `-t` and `-p` arguments.
+- Your custom cuts must be pushed to GitHub. Worker nodes have no access to `/exp/icarus/...` — they clone your repo fresh on every job.
+
+---
+
+## Step 1 — Create the project
+
+```bash
+python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.py \
+  -t /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/selection/toml/1muNp0pi_Nge1_uncontained.toml \
+  -p /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project \
+  -b 500 \
+  --create-project
+```
+
+`-b 500` means 500 input files per job. With ~75k files this gives ~150 jobs total, which is well within grid limits.
+
+---
+
+## Step 2 — Run a test job
+
+```bash
+python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.py \
+  -p /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project \
+  -e icarus \
+  --test-job
+```
+
+Confirm with `y`. Monitor with:
+
+```bash
+jobsub_q -G icarus --jobid <JOBID>
+```
+
+---
+
+## Step 3 — Verify the test output
+
+```bash
+ls -lh /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/
+```
+
+Open the ROOT file and check for TTrees with entries:
+
+```bash
+root -l /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/output_jobid0000.root
+```
+
+Inside ROOT:
+
+```
+_file0->ls()
+events->cd("nominal")
+selected->GetEntries()
+```
+
+A non-zero entry count means the job ran correctly.
+
+---
+
+## Step 4 — Launch all jobs
+
+```bash
+python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.py \
+  -p /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project \
+  -e icarus \
+  --launch-jobs
+```
+
+Re-running this is safe — it checks `project.db` and skips already completed jobs automatically.
+
+---
+
+## Monitoring
+
+```bash
+jobsub_q -G icarus -g
+ls /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/ | wc -l
+```
+
+---
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `module 'toml' has no attribute 'load'` | Running from inside `toml/` directory | `cd ~` and use absolute paths |
+| `FileExistsError: project.db already exists` | Project already created | `rm -rf <project_dir>` then recreate |
+| Output ROOT file empty (`variations`, `detsys_results` only) | medulla crashed on worker | `jobsub_fetchlog -G icarus --jobid <JOBID>`, then `cat *.err` |
+| `Function true_no_neutral_pions is not registered` | Worker cloned wrong medulla branch | Fix `submit.sh` clone block (see below) |
+| `fatal: not a git repository` | `git checkout` ran from wrong directory | `cd` into repo root before `git checkout`, then `cd medulla` |
+| 0 jobs after `--create-project` | TOML failed to parse | Delete project, run from `~`, recreate |
+
+---
+
+## submit.sh clone block (correct version)
+
+```bash
+git clone https://github.com/rvizarreta/ICARUS-NuMI-CC0pi-Selection.git
 cd ICARUS-NuMI-CC0pi-Selection
 git checkout feature/rvizarr_cc0pi_selection
 cd medulla
-mkdir build &amp;&amp; cd build
-</code></pre>
+mkdir build && cd build
+```
