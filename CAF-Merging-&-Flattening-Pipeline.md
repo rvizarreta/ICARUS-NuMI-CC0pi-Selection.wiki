@@ -1,4 +1,9 @@
-<head></head><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Setup (run once per session)</h2><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">sh /exp/$(id -ng)/data/users/vito/podman/start_SL7dev_jsl.sh
+# CAF Merging & Flattening Pipeline
+
+## Setup (run once per session)
+
+```bash
+sh /exp/$(id -ng)/data/users/vito/podman/start_SL7dev_jsl.sh
 source /cvmfs/icarus.opensciencegrid.org/products/icarus/setup_icarus.sh
 exp=sbn
 export SAM_EXPERIMENT=$exp
@@ -9,58 +14,110 @@ export IFDH_BASE_URI=http://sam/$exp.fnal.gov:8480/sam/$exp/api/
 setup sam_web_client
 setup sbnana v10_01_02_01 -q e26:prof
 setup cmake v3_27_4
-</code></pre><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Per-dial commands</h2><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Set the dial name once, then run all steps without modification:</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">DIAL=CV_sample   # change this each time 
+```
+
+## Per-dial commands
+
+Set the dial name once, then run all steps without modification:
+
+```bash
+DIAL=CV_sample   # change this each time
 S3DF_FILE=/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/CV_sample/jobs/20260307_005130_spine_icarus_full_chain_co_260212/output/
-</code></pre><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Available dials:<span class="Apple-converted-space"> </span><code>CV_sample</code>,<span class="Apple-converted-space"> </span><code>Cathode_Bend</code>,<span class="Apple-converted-space"> </span><code>GainHigh</code>,<span class="Apple-converted-space"> </span><code>GainLow</code>,<span class="Apple-converted-space"> </span><code>High_Coh</code>,<span class="Apple-converted-space"> </span><code>High_Int</code>,<span class="Apple-converted-space"> </span><code>High_Lifetime</code>,<span class="Apple-converted-space"> </span><code>Low_Coh</code>,<span class="Apple-converted-space"> </span><code>Low_Int</code>,<span class="Apple-converted-space"> </span><code>Low_Lifetime</code>,<span class="Apple-converted-space"> </span><code>Null_Sample</code>,<span class="Apple-converted-space"> </span><code>RecombModel_sample</code>,<span class="Apple-converted-space"> </span><code>Scint_var</code>,<span class="Apple-converted-space"> </span><code>Wire_Gap</code></p><h3 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">0. Transfer HDF5 files from S3DF</h3><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">HDF5 files are not registered in SAMWeb and live only at S3DF. Fermilab scratch has a 30-day retention limit — if files have been evicted they must be re-transferred.</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">rsync --ignore-existing -ahvzP \
+```
+
+Available dials: `CV_sample`, `Cathode_Bend`, `GainHigh`, `GainLow`, `High_Coh`, `High_Int`, `High_Lifetime`, `Low_Coh`, `Low_Int`, `Low_Lifetime`, `Null_Sample`, `RecombModel_sample`, `Scint_var`, `Wire_Gap`
+
+### 0. Transfer HDF5 files from S3DF
+
+HDF5 files are not registered in SAMWeb and live only at S3DF. Fermilab scratch has a 30-day retention limit — if files have been evicted they must be re-transferred.
+
+```bash
+rsync --ignore-existing -ahvzP \
     rvizar@sdfdtn002.slac.stanford.edu:$S3DF_FILE*.h5 \
     /pnfs/icarus/scratch/users/rvizarr/spine/NuMI_Nue_det_sys/$DIAL/
-</code></pre><blockquote style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p>⚠️ Replace<span class="Apple-converted-space"> </span><code>/path/to/s3df/$DIAL/output/</code><span class="Apple-converted-space"> </span>with the actual S3DF path for each dial. If the transfer is interrupted, rerun the same command —<span class="Apple-converted-space"> </span><code>--ignore-existing</code><span class="Apple-converted-space"> </span>will skip already-transferred files.</p></blockquote><h3 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">1. Generate larcv file list</h3><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">ls /pnfs/icarus/scratch/users/rvizarr/spine/NuMI_Nue_det_sys/$DIAL/*.h5 | \
+```
+
+> ⚠️ If the transfer is interrupted, rerun the same command — `--ignore-existing` will skip already-transferred files.
+
+### 1. Generate larcv file list
+
+```bash
+ls /pnfs/icarus/scratch/users/rvizarr/spine/NuMI_Nue_det_sys/$DIAL/*.h5 | \
 awk -F'/' '{print $NF}' | \
-sed 's/_spine_icarus.*\.h5$/.root/' &gt; \
+sed 's/_spine_icarus.*\.h5$/.root/' > \
 /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/larcv_file_list.txt
-</code></pre><h3 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">2. Generate matched list</h3><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">/exp/icarus/app/users/rvizarr/cafMerger/make_input_list_fast_parallel.sh \
+```
+
+### 2. Generate matched list
+
+```bash
+/exp/icarus/app/users/rvizarr/cafMerger/make_input_list_fast_parallel.sh \
     /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/larcv_file_list.txt \
     /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list.txt
-</code></pre><h3 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">3. Check dCache staging</h3><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">HDF5 files are not in SAMWeb —<span class="Apple-converted-space"> </span><code>samweb prestage-dataset</code><span class="Apple-converted-space"> </span>will not work. Files must be physically present on scratch (transferred from S3DF in step 0). Check how many are readable:</p><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">while IFS='|' read -r hdf5 caf larcv; do
-    cat /pnfs/icarus/scratch/users/rvizarr/spine/NuMI_Nue_det_sys/$DIAL/${hdf5} &gt; /dev/null 2&gt;&amp;1 \
-        &amp;&amp; echo "OK: ${hdf5}" || echo "TAPE: ${hdf5}"
-done &lt; /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list.txt \
+```
+
+### 3. Check dCache staging
+
+HDF5 files are not in SAMWeb — `samweb prestage-dataset` will not work. Files must be physically present on scratch (transferred from S3DF in step 0). Check how many are readable:
+
+```bash
+while IFS='|' read -r hdf5 caf larcv; do
+    cat /pnfs/icarus/scratch/users/rvizarr/spine/NuMI_Nue_det_sys/$DIAL/${hdf5} > /dev/null 2>&1 \
+        && echo "OK: ${hdf5}" || echo "TAPE: ${hdf5}"
+done < /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list.txt \
     | tee /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/staging_status.txt
 
 grep "^OK" /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/staging_status.txt | wc -l
 grep "^TAPE" /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/staging_status.txt | wc -l
-</code></pre><h3 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">3b. Extract staged files only</h3><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">grep "^OK" /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/staging_status.txt | \
+```
+
+### 3b. Extract staged files only
+
+```bash
+grep "^OK" /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/staging_status.txt | \
 awk '{print $2}' | \
 while read hdf5; do
     grep "^${hdf5}" /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list.txt
-done &gt; /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list_staged.txt
-</code></pre><h3 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">4. Run merge</h3><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">/exp/icarus/app/users/rvizarr/cafMerger/run_merge_mc_fast.sh \
+done > /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list_staged.txt
+```
+
+### 4. Run merge
+
+```bash
+/exp/icarus/app/users/rvizarr/cafMerger/run_merge_mc_fast.sh \
     /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list_staged.txt \
     /pnfs/icarus/scratch/users/rvizarr/spine/NuMI_Nue_det_sys/$DIAL/ \
     /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/$DIAL/mergedFiles
-</code></pre><h3 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">5. Flatten</h3><pre style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code class="language-bash">ls /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/$DIAL/mergedFiles/*_caf.root | \
-awk '{print $NF}' &gt; \
+```
+
+### 5. Flatten
+
+```bash
+ls /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/$DIAL/mergedFiles/*_caf.root | \
+awk '{print $NF}' > \
 /exp/icarus/app/users/rvizarr/cafFlatter/NuMI_Nue_det_sys/$DIAL/file_list_merged_cafs_paths.txt
 
 cd /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/$DIAL
 
 /pnfs/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_2/run_flatten_cafs_fast.sh \
     /exp/icarus/app/users/rvizarr/cafFlatter/NuMI_Nue_det_sys/$DIAL/file_list_merged_cafs_paths.txt
-</code></pre><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Dial Variations</h2>
-Dial | S3DF path | Status
--- | -- | --
-CV_sample | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/CV_sample/jobs/20260307_005130_spine_icarus_full_chain_co_260212/output/ | In progress
-Cathode_Bend | TBD | Pending
-GainHigh | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/GainHigh/jobs/20260307_155050_spine_icarus_full_chain_co_260212/output/ | Pending
-GainLow | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/GainLow/jobs/20260307_194122_spine_icarus_full_chain_co_260212/output/ | Pending
-High_Coh | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/High_Coh/jobs/20260307_154855_spine_icarus_full_chain_co_260212/output/ | Pending
-High_Int | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/High_Int/jobs/20260307_082749_spine_icarus_full_chain_co_260212/output/ | Pending
-High_Lifetime | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/High_Lifetime/jobs/20260307_194149_spine_icarus_full_chain_co_260212/output/ | Pending
-Low_Coh | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Low_Coh/jobs/20260307_154908_spine_icarus_full_chain_co_260212/output/ | Pending
-Low_Int | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Low_Int/jobs/20260307_082759_spine_icarus_full_chain_co_260212/output/ | Pending
-Low_Lifetime | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Low_Lifetime/jobs/20260307_194206_spine_icarus_full_chain_co_260212/output/ | Pending
-Null_Sample | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Null_sample/jobs/20260307_235715_spine_icarus_full_chain_co_260212/output/ | Pending
-RecombModel_sample | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/RecombModel_sample/jobs/20260307_235731_spine_icarus_full_chain_co_260212/output/ | Pending
-Scint_var | TBD | Pending
-Wire_Gap | /sdf/data/neutrino/dcarber/NuMI_nue_det_sys/WireGap/jobs/20260307_005248_spine_icarus_full_chain_co_260212/output/ | Pending
+```
 
+## Dial Variations
+
+| Dial | S3DF path | Status |
+|------|-----------|--------|
+| CV_sample | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/CV_sample/jobs/20260307_005130_spine_icarus_full_chain_co_260212/output/` | In progress |
+| Cathode_Bend | TBD | Pending |
+| GainHigh | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/GainHigh/jobs/20260307_155050_spine_icarus_full_chain_co_260212/output/` | Pending |
+| GainLow | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/GainLow/jobs/20260307_194122_spine_icarus_full_chain_co_260212/output/` | Pending |
+| High_Coh | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/High_Coh/jobs/20260307_154855_spine_icarus_full_chain_co_260212/output/` | Pending |
+| High_Int | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/High_Int/jobs/20260307_082749_spine_icarus_full_chain_co_260212/output/` | Pending |
+| High_Lifetime | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/High_Lifetime/jobs/20260307_194149_spine_icarus_full_chain_co_260212/output/` | Pending |
+| Low_Coh | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Low_Coh/jobs/20260307_154908_spine_icarus_full_chain_co_260212/output/` | Pending |
+| Low_Int | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Low_Int/jobs/20260307_082759_spine_icarus_full_chain_co_260212/output/` | Pending |
+| Low_Lifetime | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Low_Lifetime/jobs/20260307_194206_spine_icarus_full_chain_co_260212/output/` | Pending |
+| Null_Sample | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/Null_sample/jobs/20260307_235715_spine_icarus_full_chain_co_260212/output/` | Pending |
+| RecombModel_sample | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/RecombModel_sample/jobs/20260307_235731_spine_icarus_full_chain_co_260212/output/` | Pending |
+| Scint_var | TBD | Pending |
+| Wire_Gap | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/WireGap/jobs/20260307_005248_spine_icarus_full_chain_co_260212/output/` | Pending |
