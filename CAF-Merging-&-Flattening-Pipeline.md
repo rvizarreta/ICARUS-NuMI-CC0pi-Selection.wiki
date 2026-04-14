@@ -12,9 +12,12 @@ export SAM_STATION=$exp
 export SAM_WEB_HOST=sam$exp.fnal.gov
 export IFDH_BASE_URI=http://sam/$exp.fnal.gov:8480/sam/$exp/api/
 setup sam_web_client
-setup sbnana v10_01_02_01 -q e26:prof
+setup sbnana v10_01_04 -q e26:prof
 setup cmake v3_27_4
+htgettoken -a htvaultprod.fnal.gov -i icarus
 ```
+
+> ⚠️ `sbnana v10_01_04` is required — `v10_01_02_01` causes segfaults in `merge_sources_simulation`.
 
 ## Per-dial commands
 
@@ -56,41 +59,25 @@ sed 's/_spine_icarus.*\.h5$/.root/' > \
     /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list.txt
 ```
 
-### 3. Check dCache staging
+### 3. Run merge
 
-HDF5 files are not in SAMWeb — `samweb prestage-dataset` will not work. Files must be physically present on scratch (transferred from S3DF in step 0). Check how many are readable:
-
-```bash
-while IFS='|' read -r hdf5 caf larcv; do
-    cat /pnfs/icarus/scratch/users/rvizarr/spine/NuMI_Nue_det_sys/$DIAL/${hdf5} > /dev/null 2>&1 \
-        && echo "OK: ${hdf5}" || echo "TAPE: ${hdf5}"
-done < /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list.txt \
-    | tee /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/staging_status.txt
-
-grep "^OK" /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/staging_status.txt | wc -l
-grep "^TAPE" /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/staging_status.txt | wc -l
-```
-
-### 3b. Extract staged files only
+Must be run from dcarber's sbn_ml_cafmaker directory:
 
 ```bash
-grep "^OK" /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/staging_status.txt | \
-awk '{print $2}' | \
-while read hdf5; do
-    grep "^${hdf5}" /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list.txt
-done > /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list_staged.txt
-```
+cd /exp/icarus/app/users/dcarber/medulla_grid/medulla_maker/sbn_ml_cafmaker/
 
-### 4. Run merge
-
-```bash
 /exp/icarus/app/users/rvizarr/cafMerger/run_merge_mc_fast.sh \
-    /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list_staged.txt \
+    /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list.txt \
     /pnfs/icarus/scratch/users/rvizarr/spine/NuMI_Nue_det_sys/$DIAL/ \
     /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/$DIAL/mergedFiles
 ```
 
-### 5. Flatten
+Verify output count matches matched list:
+```bash
+ls /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/$DIAL/mergedFiles/ | wc -l
+```
+
+### 4. Flatten
 
 ```bash
 ls /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/$DIAL/mergedFiles/*_caf.root | \
@@ -103,11 +90,16 @@ cd /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/$DIAL
     /exp/icarus/app/users/rvizarr/cafFlatter/NuMI_Nue_det_sys/$DIAL/file_list_merged_cafs_paths.txt
 ```
 
+Verify flat file count:
+```bash
+ls /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/$DIAL/ | grep "flat.root" | wc -l
+```
+
 ## Dial Variations
 
 | Dial | S3DF path | Status |
 |------|-----------|--------|
-| CV_sample | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/CV_sample/jobs/20260307_005130_spine_icarus_full_chain_co_260212/output/` | In progress |
+| CV_sample | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/CV_sample/jobs/20260307_005130_spine_icarus_full_chain_co_260212/output/` | ✅ Done |
 | Cathode_Bend | TBD | Pending |
 | GainHigh | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/GainHigh/jobs/20260307_155050_spine_icarus_full_chain_co_260212/output/` | Pending |
 | GainLow | `/sdf/data/neutrino/dcarber/NuMI_nue_det_sys/GainLow/jobs/20260307_194122_spine_icarus_full_chain_co_260212/output/` | Pending |
