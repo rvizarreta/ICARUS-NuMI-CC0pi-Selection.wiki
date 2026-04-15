@@ -1,5 +1,3 @@
-# CAF Merging & Flattening Pipeline
-
 ## Setup (run once per session)
 
 ```bash
