@@ -62,6 +62,10 @@ sed 's/_spine_icarus.*\.h5$/.root/' > \
 ### 3. Run merge
 
 ```bash
+mkdir -p /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_Nue_det_sys_flat_cafs/$DIAL/mergedFiles
+```
+
+```bash
 /exp/icarus/app/users/rvizarr/cafMerger/run_merge_mc_fast.sh \
     /exp/icarus/app/users/rvizarr/cafMerger/$DIAL/matched_list.txt \
     /pnfs/icarus/scratch/users/rvizarr/spine/NuMI_Nue_det_sys/$DIAL/ \
