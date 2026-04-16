@@ -102,6 +102,15 @@ jobsub_q -G icarus --user rvizarr
 ```
 ---
 
+## Merge (hadd) Output Files
+```bash
+hadd -f /exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained_fullMC.root /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/output_jobid*.root
+```
+```bash
+hadd -f /exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained_systematics.root /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/output_systematics_jobid*.root
+```
+Now download them
+
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
