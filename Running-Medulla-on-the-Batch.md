@@ -103,19 +103,12 @@ jobsub_q -G icarus --user rvizarr
 ---
 
 ## Merge (hadd) Output Files
-```bash
-hadd -f /exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained_fullMC.root /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/output_jobid*.root
-```
+
 ```bash
 hadd -f /exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained_systematics.root /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/output_systematics_jobid*.root
 ```
 
-Now download them:
-
-```bash
-scp rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained_fullMC.root "/Users/rvizarreta/Library/CloudStorage/GoogleDrive-rvizarreta14@gmail.com/My Drive/🏛 PhD Repository/🚀 Research/🤖 Experiments&Projects/ICARUS/ICARUS_CC0pi_Selection/data"
-```
-This one is the one you want:
+Now download the one you want:
 ```bash
 scp rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained_systematics.root "/Users/rvizarreta/Library/CloudStorage/GoogleDrive-rvizarreta14@gmail.com/My Drive/🏛 PhD Repository/🚀 Research/🤖 Experiments&Projects/ICARUS/ICARUS_CC0pi_Selection/data"
 ```
