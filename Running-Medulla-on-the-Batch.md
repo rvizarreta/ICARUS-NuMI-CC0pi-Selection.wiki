@@ -100,6 +100,12 @@ Also, see the status in batch:
 ```bash
 jobsub_q -G icarus --user rvizarr
 ```
+
+After it's done you might still see one job left, it will update after running:
+
+```bash
+python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.py -p /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project -e icarus --launch-jobs
+```
 ---
 
 ## Merge (hadd) Output Files
