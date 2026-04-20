@@ -4,7 +4,7 @@ Be on an ICARUS GPVM (e.g., `icarusgpvm04`), then:
 
 ```bash
 cd /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection
-source ~/medulla_env/bin/activate
+source medulla_env/bin/activate
 htgettoken -a htvaultprod.fnal.gov --vaulttokenttl=1d --vaulttokenminttl=12h -i icarus
 ```
 
