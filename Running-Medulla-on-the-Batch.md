@@ -19,7 +19,9 @@ htgettoken -a htvaultprod.fnal.gov --vaulttokenttl=1d --vaulttokenminttl=12h -i 
 ---
 
 ## Step 1 — Create the project
-
+```bash
+rm -rf /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project
+```
 ```bash
 python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.py \
   -t /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/selection/toml/1muNp0pi_Nge1_uncontained.toml \
