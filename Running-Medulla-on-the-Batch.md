@@ -3,7 +3,7 @@
 Be on an ICARUS GPVM (e.g., `icarusgpvm04`), then start from a fresh tmux session:
 
 ```bash
-tmux new -s mysession
+tmux new -s medulla
 ```
 Enter jobsub SL7 container:
 
