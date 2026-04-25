@@ -1,9 +1,36 @@
 ## Prerequisites
 
-Be on an ICARUS GPVM (e.g., `icarusgpvm04`), then:
+Be on an ICARUS GPVM (e.g., `icarusgpvm04`), then start from a fresh tmux session:
+
+```bash
+tmux new -s mysession
+```
+Enter jobsub SL7 container:
 
 ```bash
 cd /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection
+sh /exp/$(id -ng)/data/users/vito/podman/start_SL7dev_jsl.sh
+```
+
+Set up the SBN software environment:
+
+```bash
+source /cvmfs/icarus.opensciencegrid.org/products/icarus/setup_icarus.sh
+```
+
+Set up the required dependencies:
+```bash
+setup sbnana v10_01_02_01 -q e26:prof
+setup cmake v3_27_4
+```
+
+Configure and build medulla:
+```bash
+cmake .. && make -j4
+```
+
+Finalize configuration:
+```bash
 source medulla_env/bin/activate
 htgettoken -a htvaultprod.fnal.gov --vaulttokenttl=1d --vaulttokenminttl=12h -i icarus
 ```
