@@ -12,7 +12,7 @@ cd /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection
 sh /exp/$(id -ng)/data/users/vito/podman/start_SL7dev_jsl.sh
 ```
 
-Set up the SBN software environment:
+Set up the ICARUS software environment:
 
 ```bash
 source /cvmfs/icarus.opensciencegrid.org/products/icarus/setup_icarus.sh
