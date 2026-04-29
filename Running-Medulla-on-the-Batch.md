@@ -140,12 +140,12 @@ python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.
 ## Merge (hadd) Output Files (Selection)
 
 ```bash
-hadd -f /exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained_systematics.root /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/output_jobid*.root
+hadd -f /exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained.root /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/output_jobid*.root
 ```
 
 Now download the one you want:
 ```bash
-scp rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained_systematics.root "/Users/rvizarreta/Library/CloudStorage/GoogleDrive-rvizarreta14@gmail.com/My Drive/🏛 PhD Repository/🚀 Research/🤖 Experiments&Projects/ICARUS/ICARUS_CC0pi_Selection/data"
+scp rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained.root "/Users/rvizarreta/Library/CloudStorage/GoogleDrive-rvizarreta14@gmail.com/My Drive/🏛 PhD Repository/🚀 Research/🤖 Experiments&Projects/ICARUS/ICARUS_CC0pi_Selection/data"
 ```
 
 ## Merge (hadd) Output Files (Systematics)
