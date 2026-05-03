@@ -12,5 +12,6 @@ cd /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/spineplot/myAnalysi
 3. Run python script:
 
 ```bash
+source plotting_env/bin/activate
 python3 1muNp0pi_uncontained.py
 ```
