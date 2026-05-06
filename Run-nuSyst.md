@@ -41,3 +41,27 @@ UpdateReweight --help 2>&1 | head -20
 You should see:
 
 <img width="1184" height="461" alt="image" src="https://github.com/user-attachments/assets/4042c57b-dd39-4585-9760-554978dbf44f" />
+
+Now verify chunks list (previously created). Expected: 766 chunks covering the full 2025A NuMI FHC dataset (76,588 CAF files, 100 per chunk).
+```bash
+ls /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_CV_ext_wPCAsyst_chunks/ | wc -l
+```
+
+Test a single file. Expected: output ends with [WeightUpdater::Save] Done. CCQE events (genie_mode=0) should show non-unity weights at indices 128–131 for b1–b4.
+```bash
+head -1 /pnfs/icarus/persistent/users/rvizarr/spine/NuMI_CV_ext_wPCAsyst_chunks/chunk_0000.txt > /exp/icarus/data/users/rvizarr/test_one_caf.txt
+
+UpdateReweight \
+  -c $MYWD/zexpansion_weighter.ParameterHeader.fcl \
+  -i /exp/icarus/data/users/rvizarr/test_one_caf.txt \
+  -o /exp/icarus/data/users/rvizarr/test_zexp_reweighted.root
+```
+
+Submit bash jobs. Expected: 766 jobs submitted. Output lands at `/pnfs/icarus/persistent/users/rvizarr/spine/NuMI_CV_ext_wPCAsyst/chunk_NNNN_reweighted.caf.root`
+
+```bash
+htgettoken -a htvaultprod.fnal.gov -i icarus
+bash /exp/icarus/app/users/rvizarr/nuSyst-icarus/batch/launch_pca.sh 766
+```
+
+
