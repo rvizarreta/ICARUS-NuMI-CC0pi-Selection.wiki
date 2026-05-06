@@ -1,6 +1,12 @@
 First enter dedicated work area:
+
 ```bash
-/exp/icarus/app/users/rvizarr/nuSyst-icarus
+tmux attach -t nusyst
+```
+
+Enter work area
+```bash
+cd /exp/icarus/app/users/rvizarr/nuSyst-icarus
 ```
 
 Enter sl7 container:
