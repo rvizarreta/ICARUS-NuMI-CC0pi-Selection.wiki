@@ -2,7 +2,7 @@
 Go to the ```toml``` file that you setup for your analysis on ```selection/toml```. You can run the selection by:
 
 ```bash
-./../../build/selection/medulla charged_pion.toml
+./../../build/selection/medulla 1muNp0pi_Nge1_uncontained.toml
 ```
 
 This ```toml``` file is set to save the data on the ```/exp/icarus/data/users/rvizarr/medulla/``` directory.
