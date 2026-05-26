@@ -1,4 +1,33 @@
-First you need to create the .toml file that will hold all the systematics you want to include (except for flux.) You can see a reference here: https://github.com/DeepLearnPhysics/spine_workshop_2025/blob/main/analysis/Nue_analysis/Nue_medulla.ipynb . Notice that in this file you must reference the selection .root file as input path, as well as the output path for the file with systematics included.
+Before running `run_systematics`, ensure you have a valid bearer token and the correct environment variables set:
+
+```bash
+export BEARER_TOKEN_FILE=/run/user/23940/bt_u23940
+htgettoken -a htvaultprod.fnal.gov -i icarus
+```
+
+The input weights in the TOML must point to a `.txt` file listing explicit XRootD URIs instead of a `/pnfs` glob. To generate it:
+
+```bash
+for f in /pnfs/icarus/persistent/users/dcarber/spine/<sample>/combined_files/*.flat.root; do
+    echo "xroot://fndcadoor.fnal.gov:1094/pnfs/fnal.gov/usr/icarus/persistent/users/dcarber/spine/<sample>/combined_files/$(basename $f)"
+done > weights.txt
+```
+
+Then set `weights = '/path/to/weights.txt'` in the TOML.
+
+Since the bearer token expires every ~3 hours and the job runs for ~24 hours, run the following in a separate tmux pane before launching the job:
+
+```bash
+while true; do
+    htgettoken -a htvaultprod.fnal.gov -i icarus
+    echo "Renewed at $(date), sleeping 2 hours"
+    sleep 7200
+done
+```
+
+Detach from tmux (`Ctrl+b d`) and the token will renew automatically for the duration of the run.
+
+Now, to run the systematics first you need to create the .toml file that will hold all the systematics you want to include (except for flux.) You can see a reference here: https://github.com/DeepLearnPhysics/spine_workshop_2025/blob/main/analysis/Nue_analysis/Nue_medulla.ipynb . Notice that in this file you must reference the selection .root file as input path, as well as the output path for the file with systematics included.
 
 Once you finish tuning your .toml file on `systematics/toml`, you can run the systematics script by doing:
 
