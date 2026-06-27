@@ -185,3 +185,66 @@ git checkout feature/rvizarr_cc0pi_selection
 cd medulla
 mkdir build && cd build
 ```
+
+## Handling Failed Jobs (Corrupted Output Files)
+
+Some jobs may produce corrupted output files (typically 438–442 bytes) instead of the expected ~15MB output. This happens when a job is killed mid-execution due to memory or time limits. The workflow below handles these failures.
+
+### Identify failed jobs
+
+```bash
+ls -l /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/ | grep "output_jobid" | grep -v "systematics" | awk '{if ($4+0 < 10000) print $4, $8}'
+```
+
+Save the failed job IDs to a file:
+
+```bash
+ls -l /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/ | grep "output_jobid" | grep -v "systematics" | awk '{if ($4+0 < 10000) print $8}' | sed 's/output_jobid0*//' | sed 's/\.root//' > /exp/icarus/app/users/rvizarr/failed_jobs.txt
+cat /exp/icarus/app/users/rvizarr/failed_jobs.txt | wc -l
+```
+
+### Delete failed output files
+
+```bash
+while read jobid; do
+    padded=$(printf '%04d' $jobid)
+    rm -f /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/output_jobid${padded}.root
+    rm -f /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/output_systematics_jobid${padded}.root
+done < /exp/icarus/app/users/rvizarr/failed_jobs.txt
+```
+
+### Reset failed jobs to pending in the database
+
+The project database lives on pnfs and cannot be edited directly with sqlite3. Copy it locally, edit it, then copy it back using ifdh:
+
+```bash
+rm -f /exp/icarus/app/users/rvizarr/project_pnfs.db
+ifdh cp /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/project.db /exp/icarus/app/users/rvizarr/project_pnfs.db
+
+while read jobid; do
+    sqlite3 /exp/icarus/app/users/rvizarr/project_pnfs.db "UPDATE jobs SET status='pending' WHERE jobid=$jobid;"
+done < /exp/icarus/app/users/rvizarr/failed_jobs.txt
+
+sqlite3 /exp/icarus/app/users/rvizarr/project_pnfs.db "SELECT status, COUNT(*) FROM jobs GROUP BY status;"
+
+ifdh rm /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/project.db
+ifdh cp /exp/icarus/app/users/rvizarr/project_pnfs.db /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/project.db
+```
+
+### Resubmit pending jobs
+
+Pre-stage the database so medulla's internal `cp` can read it, then launch:
+
+```bash
+cat /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/project.db > /dev/null
+python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.py \
+  -p /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project \
+  -e icarus \
+  --launch-jobs
+```
+
+### Notes
+
+- `cp` and `mv` fail silently on pnfs dCache. Always use `ifdh cp` and `ifdh rm` for database operations.
+- medulla's `check_project_status` overwrites the local database copy on every run by scanning output files. If the pnfs copy is stale, the local edits will be lost. Always copy back to pnfs immediately after editing.
+- If a token is expired, renew with: `htgettoken -i icarus -a htvaultprod.fnal.gov`
