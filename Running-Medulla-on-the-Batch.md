@@ -183,7 +183,7 @@ scp rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/1muNp0p
 | `Function true_no_neutral_pions is not registered` | Worker cloned wrong medulla branch | Fix `submit.sh` clone block (see below) |
 | `fatal: not a git repository` | `git checkout` ran from wrong directory | `cd` into repo root before `git checkout`, then `cd medulla` |
 | 0 jobs after `--create-project` | TOML failed to parse | Delete project, run from `~`, recreate |
-| POT doesn't match expected value | Wrong file or merge incomplete | Check with: `root -l -b -q '<file>' -e '_file0->cd("events/nominal"); POT->Print();'` and compare against expected 7.178×10²⁰ |
+| POT doesn't match expected value | Wrong file or merge incomplete | Check with: `root -l -b -q '<file>' -e '_file0->cd("events/nominal"); POT->Print();'` and compare against expected 7.78×10²⁰ |
 
 ---
 
