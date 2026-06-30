@@ -156,6 +156,16 @@ scp rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/1muNp0p
 hadd -f /exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained_systematics.root /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project/output/output_systematics_jobid*.root
 ```
 
+## Verify POT Before Downloading
+
+Always check the merged file's POT before copying it locally — a wrong file path, incomplete merge, or stale local file can silently give you the wrong POT.
+
+```bash
+root -l -b -q '/exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained.root' -e '_file0->cd("events/nominal"); POT->Print();'
+```
+
+Expected output: `Total sum= 7.78521e+20` (raw nominal POT before subrun correction). Note that the corrected POT used in all plotting scripts is `7.178e20`, accounting for subtracted subruns where SPINE reconstruction failed — this correction is NOT reflected in the raw POT histogram and must be applied manually in analysis code.
+
 Now download the one you want:
 ```bash
 scp rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained_systematics.root "/Users/rvizarreta/Library/CloudStorage/GoogleDrive-rvizarreta14@gmail.com/My Drive/🏛 PhD Repository/🚀 Research/🤖 Experiments&Projects/ICARUS/ICARUS_CC0pi_Selection/data"
@@ -173,6 +183,7 @@ scp rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/1muNp0p
 | `Function true_no_neutral_pions is not registered` | Worker cloned wrong medulla branch | Fix `submit.sh` clone block (see below) |
 | `fatal: not a git repository` | `git checkout` ran from wrong directory | `cd` into repo root before `git checkout`, then `cd medulla` |
 | 0 jobs after `--create-project` | TOML failed to parse | Delete project, run from `~`, recreate |
+| POT doesn't match expected value | Wrong file or merge incomplete | Check with: `root -l -b -q '<file>' -e '_file0->cd("events/nominal"); POT->Print();'` and compare against expected 7.178×10²⁰ |
 
 ---
 
