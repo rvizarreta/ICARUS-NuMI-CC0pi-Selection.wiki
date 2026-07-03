@@ -115,6 +115,15 @@ Sanity-check files-per-job (a1–a5 should each ship ~6 files = 3 figs × 2 ext;
 
 ## Step 5 — Copy plots into the repo
 
+First clear the repo's jpeg/pdf folders, so files from older runs (with figure names the new run no longer produces) don't survive the copy and stay committed:
+
+```bash
+BASE=/exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/spineplot/myAnalysis/1muNp0pi_Nge1_uncontained
+for obs in dalphaT dpT dphiT leading_muon_NuMI_angle leading_muon_length leading_muon_momentum leading_muon_polar_angle leading_pion_length leading_proton_momentum opening_angle vertex_x vertex_y vertex_z; do
+    rm -f "$BASE/$obs/jpeg/"*.jpeg "$BASE/$obs/pdf/"*.pdf
+done
+```
+
 Output files are named `<obs>_a<N>__<figname>.<ext>` in one flat directory. This strips the `<obs>_a<N>__` prefix and routes each file to `<obs>/jpeg/` or `<obs>/pdf/`.
 
 Paste as one block (variables must be set in the same shell as the loop):
