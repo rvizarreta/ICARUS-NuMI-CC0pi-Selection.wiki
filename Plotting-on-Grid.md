@@ -28,7 +28,7 @@ git ls-remote origin feature/rvizarr_cc0pi_selection
 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/submit_plots.sh
 ```
 
-Don't forget to update it if you make changes:
+Don't forget to update the data file if you make changes:
 ```
 ifdh rm /pnfs/icarus/persistent/users/rvizarr/plots/icarus_numi_numu_mc_onbeam_offbeam_syst_ppfx.root
 ifdh cp /exp/icarus/data/users/rvizarr/medulla/icarus_numi_numu_mc_onbeam_offbeam_syst_ppfx.root \
