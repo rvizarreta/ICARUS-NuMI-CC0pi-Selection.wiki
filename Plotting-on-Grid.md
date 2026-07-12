@@ -54,8 +54,8 @@ Input ROOT file staged at (update in `submit_plots.sh` if it changes):
 ```bash
 ifdh rmdir /pnfs/icarus/scratch/users/rvizarr/plots_project/status 2>/dev/null
 ifdh rmdir /pnfs/icarus/scratch/users/rvizarr/plots_project/output 2>/dev/null
-ifdh mkdir /pnfs/icarus/scratch/users/rvizarr/plots_project/status
-ifdh mkdir /pnfs/icarus/scratch/users/rvizarr/plots_project/output
+mkdir /pnfs/icarus/scratch/users/rvizarr/plots_project/status
+mkdir /pnfs/icarus/scratch/users/rvizarr/plots_project/output
 ```
 
 Confirm both empty (both must print `0`):
