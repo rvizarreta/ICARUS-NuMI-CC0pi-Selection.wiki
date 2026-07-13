@@ -154,7 +154,7 @@ git commit -m "Regenerate sideband CC0pi grid plots"
 git push origin feature/rvizarr_cc0pi_selection
 ```
 
-If the push is rejected (remote moved ahead): `git pull --rebase origin feature/rvizarr_cc0pi_selection`, then push again.
+If the pull in your local is rejected (remote moved ahead): `git pull --rebase origin feature/rvizarr_cc0pi_selection`, then push again.
 
 ## Re-running only a subset
 
