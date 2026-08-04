@@ -173,6 +173,8 @@ Expected: 766 files when complete. Verify one output file has correct weights (C
 tmux attach -t nusyst
 cd /exp/icarus/app/users/rvizarr/nuSyst-icarus
 sh /exp/$(id -ng)/data/users/vito/podman/start_SL7dev_jsl.sh
+source /cvmfs/icarus.opensciencegrid.org/products/icarus/setup_icarus.sh
+setup sbnanaobj v09_23_00_02 -q e26:prof
 ```
 
 Then run the full UPS + custom environment setup from section 1.3 and 1.7.
