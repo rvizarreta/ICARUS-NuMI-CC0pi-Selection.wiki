@@ -57,6 +57,15 @@ python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.
   --create-project
 ```
 
+If you are using AL9, then do:
+```bash
+python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.py \
+  --toml /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/selection/toml/1muNp0pi_Nge1_uncontained.toml \
+  --project-dir /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_project \
+  --batch-size 500 \
+  --create-project
+```
+
 `-b 500` means 500 input files per job. With ~75k files this gives ~150 jobs total, which is well within grid limits.
 
 ---
