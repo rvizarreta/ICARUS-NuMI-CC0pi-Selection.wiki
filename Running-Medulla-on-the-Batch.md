@@ -5,6 +5,13 @@ Be on an ICARUS GPVM (e.g., `icarusgpvm04`), then start from a fresh tmux sessio
 ```bash
 tmux new -s medulla
 ```
+
+For AL9 only, you just need to run:
+```bash
+cd /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection
+source medulla_env/bin/activate
+```
+
 Enter jobsub SL7 container:
 
 ```bash
