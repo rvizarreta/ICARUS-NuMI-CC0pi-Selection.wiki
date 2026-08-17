@@ -12,7 +12,7 @@ cd /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection
 source medulla_env/bin/activate
 ```
 
-Enter jobsub SL7 container:
+If you need to use an SL7 container:
 
 ```bash
 cd /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection
