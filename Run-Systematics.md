@@ -7,11 +7,17 @@ htgettoken -a htvaultprod.fnal.gov -i icarus
 
 The input weights in the TOML must point to a `.txt` file listing explicit XRootD URIs instead of a `/pnfs` glob. To generate it:
 
+For Dan sample:
 ```bash
 for f in /pnfs/icarus/persistent/users/dcarber/spine/<sample>/combined_files/*.flat.root; do
     echo "xroot://fndcadoor.fnal.gov:1094/pnfs/fnal.gov/usr/icarus/persistent/users/dcarber/spine/<sample>/combined_files/$(basename $f)"
-done > weights.txt
+done > NuMI_CV_ext_weights.txt
 ```
+
+For Kiyoung sample:
+for f in /pnfs/icarus/persistent/users/kyjung/nuSyst/nuSyst_ZEXPPCA/*.flat.root; do
+    echo "xroot://fndcadoor.fnal.gov:1094/pnfs/fnal.gov/usr/icarus/persistent/users/kyjung/nuSyst/nuSyst_ZEXPPCA/$(basename $f)"
+done > NuMI_CV_ext_weights.txt
 
 Then set `weights = '/path/to/weights.txt'` in the TOML.
 
