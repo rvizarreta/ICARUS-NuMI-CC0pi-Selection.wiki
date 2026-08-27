@@ -13,12 +13,12 @@ for f in /pnfs/icarus/persistent/users/dcarber/spine/<sample>/combined_files/*.f
     echo "xroot://fndcadoor.fnal.gov:1094/pnfs/fnal.gov/usr/icarus/persistent/users/dcarber/spine/<sample>/combined_files/$(basename $f)"
 done > NuMI_CV_ext_weights.txt
 ```
-
+```bash
 For Kiyoung sample:
 for f in /pnfs/icarus/persistent/users/kyjung/nuSyst/nuSyst_ZEXPPCA/*.flat.root; do
     echo "xroot://fndcadoor.fnal.gov:1094/pnfs/fnal.gov/usr/icarus/persistent/users/kyjung/nuSyst/nuSyst_ZEXPPCA/$(basename $f)"
 done > NuMI_CV_ext_weights.txt
-
+```
 Then set `weights = '/path/to/weights.txt'` in the TOML.
 
 Since the bearer token expires every ~3 hours and the job runs for ~24 hours, run the following in a separate tmux pane before launching the job:
