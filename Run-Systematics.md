@@ -11,13 +11,13 @@ For Dan sample:
 ```bash
 for f in /pnfs/icarus/persistent/users/dcarber/spine/<sample>/combined_files/*.flat.root; do
     echo "xroot://fndcadoor.fnal.gov:1094/pnfs/fnal.gov/usr/icarus/persistent/users/dcarber/spine/<sample>/combined_files/$(basename $f)"
-done > NuMI_CV_ext_weights.txt
+done > /exp/icarus/data/users/rvizarr/medulla/NuMI_CV_ext_weights.txt
 ```
 For Kiyoung sample:
 ```bash
 for f in /pnfs/icarus/persistent/users/rvizarr/spine/nuSyst_ZEXPPCA_combined/*.flat.root; do
     echo "xroot://fndcadoor.fnal.gov:1094/pnfs/fnal.gov/usr/icarus/persistent/users/rvizarr/spine/nuSyst_ZEXPPCA_combined/$(basename $f)"
-done > NuMI_CV_ext_weights.txt
+done > /exp/icarus/data/users/rvizarr/medulla/NuMI_CV_ext_weights.txt
 ```
 Then set `weights = '/path/to/weights.txt'` in the TOML.
 
