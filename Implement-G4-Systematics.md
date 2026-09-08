@@ -8,7 +8,7 @@ cd /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection
 source medulla_env/bin/activate
 ```
 
-## Step 1 — Create the project
+## Step 1 — Create & Launch the project
 ```bash
 rm -rf /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_G4_project
 ```
@@ -18,4 +18,11 @@ python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.
   -p /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_G4_project \
   -b 500 \
   --create-project
+```
+
+```bash
+python3 /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/batch/medulla.py \
+  -p /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_G4_project \
+  -e icarus \
+  --launch-jobs
 ```
