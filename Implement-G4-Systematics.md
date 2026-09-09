@@ -37,3 +37,5 @@ Always check the merged file's POT before copying it locally — a wrong file pa
 ```bash
 root -l -b -q '/exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained.root' -e '_file0->cd("events/nominal"); POT->Print();'
 ```
+
+## Step 2 — Run Systematics
