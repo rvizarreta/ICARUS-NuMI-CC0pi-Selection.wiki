@@ -39,3 +39,11 @@ root -l -b -q '/exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained.
 ```
 
 ## Step 2 — Run Systematics
+First generate txt file if not generated yet.
+
+```bash
+for f in /pnfs/icarus/persistent/users/rvizarr/spine/G4Reweight_NuMI_CV_combined/*.flat.root; do
+    echo "xroot://fndcadoor.fnal.gov:1094/pnfs/fnal.gov/usr/icarus/persistent/users/rvizarr/spine/G4Reweight_NuMI_CV_combined/$(basename $f)"
+done > /exp/icarus/data/users/rvizarr/medulla/NuMI_nuCos_CV_weights.txt
+```
+
