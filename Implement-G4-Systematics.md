@@ -31,3 +31,9 @@ Now merge files.
 ```bash
 hadd -f /exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained_G4.root /pnfs/icarus/scratch/users/rvizarr/1muNp0pi_uncontained_G4_project/output/output_jobid*.root
 ```
+
+Always check the merged file's POT before copying it locally — a wrong file path, incomplete merge, or stale local file can silently give you the wrong POT. Expected output: `Total sum= 2.15909e+20` 
+
+```bash
+root -l -b -q '/exp/icarus/data/users/rvizarr/medulla/1muNp0pi_Nge1_uncontained.root' -e '_file0->cd("events/nominal"); POT->Print();'
+```
