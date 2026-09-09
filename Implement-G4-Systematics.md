@@ -47,3 +47,8 @@ for f in /pnfs/icarus/persistent/users/rvizarr/spine/G4Reweight_NuMI_CV_combined
 done > /exp/icarus/data/users/rvizarr/medulla/NuMI_nuCos_CV_weights.txt
 ```
 
+Run medulla systematics
+```bash
+cd /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/systematics/toml
+./../../build/systematics/run_systematics NuMI_nu_mu_G4.toml
+```
