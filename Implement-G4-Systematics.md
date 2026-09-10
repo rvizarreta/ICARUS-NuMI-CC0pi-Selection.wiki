@@ -62,14 +62,5 @@ Add the PPFX reweight and flux systematics, then back to GPVM:
 ```bash
 scp -o ServerAliveInterval=30 -o ServerAliveCountMax=10 "/Users/rvizarreta/Library/CloudStorage/GoogleDrive-rvizarreta14@gmail.com/My Drive/🏛 PhD Repository/🚀 Research/🤖 Experiments&Projects/ICARUS/ICARUS_CC0pi_Selection/data/icarus_numi_numu_mc_onbeam_offbeam_syst_ppfx_G4.root" rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/
 ```
-
-Finally generate GUNDAM file
-```bash
-cd /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/systematics/toml
-./../../build/systematics/to_gundam NuMI_numu_gundam_G4.toml /exp/icarus/data/users/rvizarr/medulla/icarus_numi_numu_mc_onbeam_offbeam_syst_ppfx_G4.root
-```
-
-In case you need to download the GUNDAM file:
-```bash
-scp rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/data/users/rvizarr/medulla/icarus_numi_numu_mc_onbeam_offbeam_syst_gundam_G4.root "/Users/rvizarreta/Library/CloudStorage/GoogleDrive-rvizarreta14@gmail.com/My Drive/🏛 PhD Repository/🚀 Research/🤖 Experiments&Projects/ICARUS/ICARUS_CC0pi_Selection/data"
-```
+Turn on python env
+Run scripts
