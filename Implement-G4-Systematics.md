@@ -74,6 +74,12 @@ ls -la outputs/
 ```
 Expect 6 files: `output_CovMat_G4{Proton,Piplus,Piminus}_{contained,exiting}.root`.
 
+You can download the covariance matrixes locally by:
+```bash
+DEST="/Users/rvizarreta/Library/CloudStorage/GoogleDrive-rvizarreta14@gmail.com/My Drive/🏛 PhD Repository/🚀 Research/🤖 Experiments&Projects/ICARUS/ICARUS_CC0pi_GUNDAM/gundam-icarus/configs/Configs_ParameterSet/G4/"
+
+scp -r rvizarr@icarusgpvm04.fnal.gov:/exp/icarus/app/users/rvizarr/gundam-icarus/configs/Configs_ParameterSet/G4/outputs "$DEST"
+```
 ## Step 4 — Register the ParameterSets in GUNDAM
 Add these 6 lines to your active `Configs_ParameterSetList` yaml (e.g.
 `Configs_ParameterSetList/parameterSetList_true_dpT.yaml`), alongside the existing
@@ -93,3 +99,4 @@ TODO: fill in the actual `gundam-fitter` invocation used for this fit. Check the
 for each of the 6 G4 ParameterSet blocks loading its covariance matrix
 (`covarianceMatrixFilePath`/`covarianceMatrixTMatrixD`) without error, and completing
 eigen-decomposition (`allowPca`/`useEigenDecompInFit`) without crashing.
+
