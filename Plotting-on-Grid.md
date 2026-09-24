@@ -29,10 +29,31 @@ git ls-remote origin feature/rvizarr_cc0pi_selection
 ```
 
 Don't forget to update the data file if you make changes:
-```
+```bash
 ifdh rm /pnfs/icarus/persistent/users/rvizarr/plots/icarus_numi_numu_mc_onbeam_offbeam_syst_ppfx.root
 ifdh cp /exp/icarus/data/users/rvizarr/medulla/icarus_numi_numu_mc_onbeam_offbeam_syst_ppfx.root \
         /pnfs/icarus/persistent/users/rvizarr/plots/icarus_numi_numu_mc_onbeam_offbeam_syst_ppfx.root
+```
+
+Also upload the G4 covariance matrices (referenced via `external_covariances` in the
+dpT, leading_proton_momentum, dalphaT, opening_angle, and leading_muon_NuMI_angle
+TOMLs — 5 observables × 3 particles × 2 containment = 30 files):
+
+```bash
+G4SRC=/exp/icarus/app/users/rvizarr/gundam-icarus/configs/Configs_ParameterSet/G4/outputs
+G4DEST=/pnfs/icarus/persistent/users/rvizarr/plots/G4
+
+ifdh rmdir "$G4DEST" 2>/dev/null
+ifdh mkdir "$G4DEST"
+
+for f in $(\ls -1 "$G4SRC"/*.root); do
+    ifdh cp "$f" "$G4DEST/$(basename "$f")"
+done
+```
+
+Confirm all 30 landed:
+```bash
+\ls -1 "$G4DEST" | wc -l   # want 30
 ```
 
 Confirm it still has the ship-filter logic (should return `2`):
