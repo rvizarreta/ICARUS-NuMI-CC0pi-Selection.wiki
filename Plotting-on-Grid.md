@@ -56,14 +56,53 @@ Confirm all 30 landed:
 \ls -1 "$G4DEST" | wc -l   # want 30
 ```
 
+Also upload the binning files that `external_covariance.py` reads for bin edges
+(referenced via `external_covariances.binning_files` in the same 5 TOMLs as the
+G4 matrices above — dpT, leading_proton_momentum, dalphaT, opening_angle,
+leading_muon_NuMI_angle). These are read directly by `read_bin_edges()` in
+`external_covariance.py`, separately from the `.root` covariance matrices, and
+are their own staging requirement:
+ 
+```bash
+BINSRC=/exp/icarus/app/users/rvizarr/gundam-icarus/configs/binnings
+BINDEST=/pnfs/icarus/persistent/users/rvizarr/plots/binnings
+ 
+ifdh rmdir "$BINDEST" 2>/dev/null
+ifdh mkdir "$BINDEST"
+ 
+for f in $(\ls -1 "$BINSRC"/*.txt); do
+    ifdh cp "$f" "$BINDEST/$(basename "$f")"
+done
+```
+ 
+Confirm all 26 landed:
+```bash
+\ls -1 "$BINDEST" | wc -l   # want 26
+```
+ 
+This upload only needs rerunning when the source `.txt` files at `$BINSRC` change
+(e.g. bin edges are redefined) — not before every submission. Unlike
+`plots_project/status` and `output`, which are scratch and get cleared every
+run, `/pnfs/icarus/persistent/...` is permanent storage: once uploaded, every
+future submission's staging block in `submit_plots.sh` pulls from this same
+copy.
+ 
 Confirm it still has the ship-filter logic (should return `2`):
-
+ 
 ```bash
 grep -c "before_plot" /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/submit_plots.sh
 ```
-
+ 
+Confirm `submit_plots.sh` still stages and rewrites the binning files, same as
+the G4 block (should return at least `1` each):
+ 
+```bash
+grep -c "05c_bin_stage_start" /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/submit_plots.sh
+grep -c "05d_bin_stage_done" /exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/submit_plots.sh
+```
+ 
 Input ROOT file staged at (update in `submit_plots.sh` if it changes):
-
+ 
 ```
 /pnfs/icarus/persistent/users/rvizarr/plots/icarus_numi_numu_mc_onbeam_offbeam_syst_ppfx.root
 ```
