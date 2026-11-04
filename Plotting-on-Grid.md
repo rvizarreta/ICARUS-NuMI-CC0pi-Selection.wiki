@@ -198,7 +198,7 @@ Paste as one block (variables must be set in the same shell as the loop):
 ```bash
 BASE=/exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/spineplot/myAnalysis/1muNp0pi_Nge1_uncontained
 SRC=/pnfs/icarus/scratch/users/rvizarr/plots_project/output
-OBSERVABLES="dalphaT dpT dphiT leading_muon_NuMI_angle leading_muon_length leading_muon_momentum leading_muon_polar_angle leading_pion_length leading_proton_momentum opening_angle vertex_x vertex_y vertex_z"
+OBSERVABLES="dalphaT dpT dpTT_lp dphiT leading_muon_NuMI_angle leading_muon_length leading_muon_momentum leading_muon_polar_angle leading_pion_length leading_proton_momentum opening_angle vertex_x vertex_y vertex_z"
 count=0
 for f in $(\ls -1 "$SRC" | grep -v '^run_'); do
     tag="${f%%__*}"; rest="${f#*__}"
