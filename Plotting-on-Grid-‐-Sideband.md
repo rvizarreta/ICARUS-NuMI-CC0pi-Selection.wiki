@@ -112,7 +112,7 @@ Clear-then-copy, one paste (variables must be in the same shell as the loops). T
 ```bash
 BASE=/exp/icarus/app/users/rvizarr/ICARUS-NuMI-CC0pi-Selection/spineplot/myAnalysis/1muNp0pi_Nge1_sideband_uncontained
 SRC=/pnfs/icarus/scratch/users/rvizarr/plots_project_sideband/output
-OBSERVABLES="dalphaT dpT dphiT leading_muon_NuMI_angle leading_muon_length leading_muon_momentum leading_muon_polar_angle leading_pion_length leading_proton_momentum opening_angle vertex_x vertex_y vertex_z"
+OBSERVABLES="dalphaT dpT dpTT_lp dphiT leading_muon_NuMI_angle leading_muon_length leading_muon_momentum leading_muon_polar_angle leading_pion_length leading_proton_momentum opening_angle vertex_x vertex_y vertex_z"
 for obs in $OBSERVABLES; do
     rm -f "$BASE/$obs/jpeg/"*.jpeg "$BASE/$obs/pdf/"*.pdf
 done
