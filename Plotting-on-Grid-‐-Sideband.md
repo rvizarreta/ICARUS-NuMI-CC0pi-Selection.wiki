@@ -65,7 +65,7 @@ Confirm both empty (both must print `0`):
 ## Step 2 — Submit 78 jobs
 
 ```bash
-jobsub_submit -G icarus -N 78 \
+jobsub_submit -G icarus -N 84 \
   --memory=8000MB --disk=20GB --expected-lifetime=24h \
   --resource-provides=usage_model=DEDICATED,OPPORTUNISTIC \
   --append_condor_requirements='(TARGET.HAS_Singularity==true)' \
