@@ -125,10 +125,10 @@ Confirm both empty (both must print `0`):
 \ls -1 /pnfs/icarus/scratch/users/rvizarr/plots_project/output/ | wc -l
 ```
 
-## Step 2 — Submit 78 jobs
+## Step 2 — Submit 84 jobs
 
 ```bash
-jobsub_submit -G icarus -N 78 \
+jobsub_submit -G icarus -N 84 \
   --memory=8000MB --disk=20GB --expected-lifetime=24h \
   --resource-provides=usage_model=DEDICATED,OPPORTUNISTIC \
   --append_condor_requirements='(TARGET.HAS_Singularity==true)' \
