@@ -5,6 +5,22 @@ export BEARER_TOKEN_FILE=/run/user/23940/bt_u23940
 htgettoken -a htvaultprod.fnal.gov -i icarus
 ```
 
+Or follow Akshay's:
+
+```bash
+export BEARER_TOKEN_FILE="/run/user/$(id -u)/bt_u$(id -u)"
+
+while true; do
+    if htgettoken -a htvaultprod.fnal.gov -i icarus --minsecs=1800 -o "$BEARER_TOKEN_FILE"; then
+        echo "Token refreshed at $(date). Checking again in 10 minutes."
+        sleep 600
+    else
+        echo "Token renewal failed at $(date). Retrying in 60 seconds."
+        sleep 60
+    fi
+done
+```
+
 The input weights in the TOML must point to a `.txt` file listing explicit XRootD URIs instead of a `/pnfs` glob. To generate it:
 
 For Dan sample:
